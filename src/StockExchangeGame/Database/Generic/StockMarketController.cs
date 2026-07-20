@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data.SQLite;
@@ -14,7 +14,7 @@ namespace StockExchangeGame.Database.Generic
     public class StockMarketController : IEntityController<StockMarket>
     {
         private readonly SQLiteConnection _connection;
-        private readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly Serilog.ILogger _log = Serilog.Log.ForContext(MethodBase.GetCurrentMethod().DeclaringType);
         private ILanguage _currentLanguage;
 
         public StockMarketController(SQLiteConnection connection)
@@ -25,7 +25,7 @@ namespace StockExchangeGame.Database.Generic
         public void SetCurrentLanguage(ILanguage language)
         {
             this._currentLanguage = language;
-            this._log.Info(string.Format(this._currentLanguage.GetWord("LanguageSet"), "StockMarket", language.Identifier));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("LanguageSet"), "StockMarket", language.Identifier));
         }
 
         public ILanguage GetCurrentLanguage()
@@ -42,7 +42,7 @@ namespace StockExchangeGame.Database.Generic
             {
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("TableCreated"), "StockMarket", result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "StockMarket", result));
             this._connection.Close();
             return result;
         }
@@ -63,7 +63,7 @@ namespace StockExchangeGame.Database.Generic
                     }
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "StockMarket", string.Join("; ", list)));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "StockMarket", string.Join("; ", list)));
             this._connection.Close();
             return list;
         }
@@ -82,7 +82,7 @@ namespace StockExchangeGame.Database.Generic
                         stockMarket = this.GetStockMarketFromReader(reader);
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "StockMarket", stockMarket));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "StockMarket", stockMarket));
             this._connection.Close();
             return stockMarket;
         }
@@ -100,7 +100,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<StockMarket> GetNoPredicateNoOrderBy()
         {
             var result = this.Get().ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", null, null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", null, null,
                 string.Join(";", result)));
             return result;
         }
@@ -108,7 +108,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<StockMarket> GetPredicateOnly(Expression<Func<StockMarket, bool>> predicate = null)
         {
             var result = this.GetQueryable().Where(predicate).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", predicate,
                 null, string.Join(";", result)));
             return result;
         }
@@ -117,7 +117,7 @@ namespace StockExchangeGame.Database.Generic
             Expression<Func<StockMarket, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", null,
                 orderBy, string.Join(";", result)));
             return result;
         }
@@ -127,7 +127,7 @@ namespace StockExchangeGame.Database.Generic
             Expression<Func<StockMarket, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().Where(predicate).OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "StockMarket", predicate,
                 orderBy, string.Join(";", result)));
             return result;
         }
@@ -135,7 +135,7 @@ namespace StockExchangeGame.Database.Generic
         public StockMarket Get(Expression<Func<StockMarket, bool>> predicate)
         {
             var result = this.GetQueryable().Where(predicate).FirstOrDefault();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "StockMarket", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "StockMarket", predicate,
                 string.Join(";", result)));
             return result;
         }
@@ -149,7 +149,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareCommandInsert(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "StockMarket", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "StockMarket", entity, result));
             this._connection.Close();
             return result;
         }
@@ -163,7 +163,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareCommandUpdate(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "StockMarket", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "StockMarket", entity, result));
             this._connection.Close();
             return result;
         }
@@ -177,7 +177,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareDeleteCommand(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "StockMarket", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "StockMarket", entity, result));
             this._connection.Close();
             return result;
         }
@@ -201,7 +201,7 @@ namespace StockExchangeGame.Database.Generic
                         count = Convert.ToInt32(reader[0].ToString());
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "StockMarket", null, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "StockMarket", null, count));
             this._connection.Close();
             return count;
         }
@@ -209,7 +209,7 @@ namespace StockExchangeGame.Database.Generic
         private int CountPredicate(Expression<Func<StockMarket, bool>> predicate = null)
         {
             var count = this.GetQueryable().Where(predicate).Count();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "StockMarket", predicate, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "StockMarket", predicate, count));
             return count;
         }
 
@@ -288,7 +288,7 @@ namespace StockExchangeGame.Database.Generic
             {
                 command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "StockMarket"));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "StockMarket"));
             this._connection.Close();
         }
     }

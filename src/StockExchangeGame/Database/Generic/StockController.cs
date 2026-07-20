@@ -14,7 +14,7 @@ using StockExchangeGame.Database.Models;
 public class StockController : IEntityController<Stock>
 {
     private readonly SQLiteConnection _connection;
-    private readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+    private readonly Serilog.ILogger _log = Serilog.Log.ForContext(MethodBase.GetCurrentMethod().DeclaringType);
     private ILanguage _currentLanguage;
 
     public StockController(SQLiteConnection connection)
@@ -25,7 +25,7 @@ public class StockController : IEntityController<Stock>
     public void SetCurrentLanguage(ILanguage language)
     {
         this._currentLanguage = language;
-        this._log.Info(string.Format(this._currentLanguage.GetWord("LanguageSet"), "Stock", language.Identifier));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("LanguageSet"), "Stock", language.Identifier));
     }
 
     public ILanguage GetCurrentLanguage()
@@ -42,7 +42,7 @@ public class StockController : IEntityController<Stock>
         {
             result = command.ExecuteNonQuery();
         }
-        this._log.Info(string.Format(this._currentLanguage.GetWord("TableCreated"), "Stock", result));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "Stock", result));
         this._connection.Close();
         return result;
     }
@@ -63,7 +63,7 @@ public class StockController : IEntityController<Stock>
                 }
             }
         }
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Stock", string.Join("; ", list)));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Stock", string.Join("; ", list)));
         this._connection.Close();
         return list;
     }
@@ -84,7 +84,7 @@ public class StockController : IEntityController<Stock>
             }
         }
 
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Stock", stock));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Stock", stock));
         this._connection.Close();
         return stock;
     }
@@ -102,7 +102,7 @@ public class StockController : IEntityController<Stock>
     private ObservableCollection<Stock> GetNoPredicateNoOrderBy()
     {
         var result = this.Get().ToCollection();
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", null, null,
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", null, null,
             string.Join(";", result)));
         return result;
     }
@@ -110,7 +110,7 @@ public class StockController : IEntityController<Stock>
     private ObservableCollection<Stock> GetPredicateOnly(Expression<Func<Stock, bool>> predicate = null)
     {
         var result = this.GetQueryable().Where(predicate).ToCollection();
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", predicate, null,
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", predicate, null,
             string.Join(";", result)));
         return result;
     }
@@ -118,7 +118,7 @@ public class StockController : IEntityController<Stock>
     private ObservableCollection<Stock> GetOrderByOnly<TValue>(Expression<Func<Stock, TValue>> orderBy = null)
     {
         var result = this.GetQueryable().OrderBy(orderBy).ToCollection();
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", null, orderBy,
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", null, orderBy,
             string.Join(";", result)));
         return result;
     }
@@ -128,7 +128,7 @@ public class StockController : IEntityController<Stock>
         Expression<Func<Stock, TValue>> orderBy = null)
     {
         var result = this.GetQueryable().Where(predicate).OrderBy(orderBy).ToCollection();
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", predicate,
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Stock", predicate,
             orderBy, string.Join(";", result)));
         return result;
     }
@@ -136,7 +136,7 @@ public class StockController : IEntityController<Stock>
     public Stock Get(Expression<Func<Stock, bool>> predicate)
     {
         var result = this.GetQueryable().Where(predicate).FirstOrDefault();
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "Stock", predicate,
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "Stock", predicate,
             string.Join(";", result)));
         return result;
     }
@@ -152,7 +152,7 @@ public class StockController : IEntityController<Stock>
             result = command.ExecuteNonQuery();
         }
 
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Stock", entity, result));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Stock", entity, result));
         this._connection.Close();
         return result;
     }
@@ -166,7 +166,7 @@ public class StockController : IEntityController<Stock>
             this.PrepareCommandUpdate(command, entity);
             result = command.ExecuteNonQuery();
         }
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Stock", entity, result));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Stock", entity, result));
         this._connection.Close();
         return result;
     }
@@ -180,7 +180,7 @@ public class StockController : IEntityController<Stock>
             this.PrepareDeleteCommand(command, entity);
             result = command.ExecuteNonQuery();
         }
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Stock", entity, result));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Stock", entity, result));
         this._connection.Close();
         return result;
     }
@@ -204,7 +204,7 @@ public class StockController : IEntityController<Stock>
                     count = Convert.ToInt32(reader[0].ToString());
             }
         }
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Stock", null, count));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Stock", null, count));
         this._connection.Close();
         return count;
     }
@@ -212,7 +212,7 @@ public class StockController : IEntityController<Stock>
     private int CountPredicate(Expression<Func<Stock, bool>> predicate = null)
     {
         var count = this.GetQueryable().Where(predicate).Count();
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Stock", predicate, count));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Stock", predicate, count));
         return count;
     }
 
@@ -302,7 +302,7 @@ public class StockController : IEntityController<Stock>
         {
             command.ExecuteNonQuery();
         }
-        this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Stock"));
+        this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Stock"));
         this._connection.Close();
     }
 }

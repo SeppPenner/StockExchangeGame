@@ -1,4 +1,4 @@
-﻿namespace StockExchangeGame.Database.Generic
+namespace StockExchangeGame.Database.Generic
 {
     using System;
     using System.Collections.Generic;
@@ -18,12 +18,11 @@
     {
         private readonly SQLiteConnection _connection;
 
-        private readonly ILogger logger;
+        private readonly ILogger logger = Log.ForContext<CompanyNamesController>();
         private ILanguage _currentLanguage;
 
-        public CompanyNamesController(ILogger logger, SQLiteConnection connection)
+        public CompanyNamesController(SQLiteConnection connection)
         {
-            this.logger = logger;
             this._connection = connection;
         }
 

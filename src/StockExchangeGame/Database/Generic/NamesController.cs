@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data.SQLite;
@@ -14,7 +14,7 @@ namespace StockExchangeGame.Database.Generic
     public class NamesController : IEntityController<Names>
     {
         private readonly SQLiteConnection _connection;
-        private readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly Serilog.ILogger _log = Serilog.Log.ForContext(MethodBase.GetCurrentMethod().DeclaringType);
         private ILanguage _currentLanguage;
 
         public NamesController(SQLiteConnection connection)
@@ -25,7 +25,7 @@ namespace StockExchangeGame.Database.Generic
         public void SetCurrentLanguage(ILanguage language)
         {
             this._currentLanguage = language;
-            this._log.Info(string.Format(this._currentLanguage.GetWord("LanguageSet"), "Names", language.Identifier));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("LanguageSet"), "Names", language.Identifier));
         }
 
         public ILanguage GetCurrentLanguage()
@@ -42,7 +42,7 @@ namespace StockExchangeGame.Database.Generic
             {
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("TableCreated"), "Names", result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "Names", result));
             this._connection.Close();
             return result;
         }
@@ -63,7 +63,7 @@ namespace StockExchangeGame.Database.Generic
                     }
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Names", string.Join("; ", list)));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Names", string.Join("; ", list)));
             this._connection.Close();
             return list;
         }
@@ -82,7 +82,7 @@ namespace StockExchangeGame.Database.Generic
                         name = this.GetNamesFromReader(reader);
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Names", name));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Names", name));
             this._connection.Close();
             return name;
         }
@@ -100,7 +100,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<Names> GetNoPredicateNoOrderBy()
         {
             var result = this.Get().ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", null, null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", null, null,
                 string.Join(";", result)));
             return result;
         }
@@ -108,7 +108,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<Names> GetPredicateOnly(Expression<Func<Names, bool>> predicate = null)
         {
             var result = this.GetQueryable().Where(predicate).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", predicate, null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", predicate, null,
                 string.Join(";", result)));
             return result;
         }
@@ -116,7 +116,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<Names> GetOrderByOnly<TValue>(Expression<Func<Names, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", null, orderBy,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", null, orderBy,
                 string.Join(";", result)));
             return result;
         }
@@ -126,7 +126,7 @@ namespace StockExchangeGame.Database.Generic
             Expression<Func<Names, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().Where(predicate).OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Names", predicate,
                 orderBy, string.Join(";", result)));
             return result;
         }
@@ -134,7 +134,7 @@ namespace StockExchangeGame.Database.Generic
         public Names Get(Expression<Func<Names, bool>> predicate)
         {
             var result = this.GetQueryable().Where(predicate).FirstOrDefault();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "Names", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "Names", predicate,
                 string.Join(";", result)));
             return result;
         }
@@ -148,7 +148,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareCommandInsert(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Names", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Names", entity, result));
             this._connection.Close();
             return result;
         }
@@ -162,7 +162,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareCommandUpdate(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Names", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Names", entity, result));
             this._connection.Close();
             return result;
         }
@@ -176,7 +176,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareDeleteCommand(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Names", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Names", entity, result));
             this._connection.Close();
             return result;
         }
@@ -200,7 +200,7 @@ namespace StockExchangeGame.Database.Generic
                         count = Convert.ToInt32(reader[0].ToString());
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Names", null, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Names", null, count));
             this._connection.Close();
             return count;
         }
@@ -208,7 +208,7 @@ namespace StockExchangeGame.Database.Generic
         private int CountPredicate(Expression<Func<Names, bool>> predicate = null)
         {
             var count = this.GetQueryable().Where(predicate).Count();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Names", predicate, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Names", predicate, count));
             return count;
         }
 
@@ -287,7 +287,7 @@ namespace StockExchangeGame.Database.Generic
             {
                 command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Names"));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Names"));
             this._connection.Close();
         }
     }

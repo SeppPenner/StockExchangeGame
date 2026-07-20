@@ -1,4 +1,4 @@
-﻿namespace StockExchangeGame.Database.Generic
+namespace StockExchangeGame.Database.Generic
 {
     using System;
     using System.Collections.Generic;
@@ -18,7 +18,7 @@
     public class DummyCompanyController : IEntityController<DummyCompany>
     {
         private readonly SQLiteConnection _connection;
-        private readonly ILogger _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly ILogger _log = Log.ForContext(MethodBase.GetCurrentMethod().DeclaringType);
         private ILanguage _currentLanguage;
 
         public DummyCompanyController(SQLiteConnection connection)
@@ -29,7 +29,7 @@
         public void SetCurrentLanguage(ILanguage language)
         {
             this._currentLanguage = language;
-            Log.Info(string.Format(this._currentLanguage.GetWord("LanguageSet"), "DummyCompany", language.Identifier));
+            Log.Information(string.Format(this._currentLanguage.GetWord("LanguageSet"), "DummyCompany", language.Identifier));
         }
 
         public ILanguage GetCurrentLanguage()
@@ -46,7 +46,7 @@
             {
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("TableCreated"), "DummyCompany", result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "DummyCompany", result));
             this._connection.Close();
             return result;
         }
@@ -67,7 +67,7 @@
                     }
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "DummyCompany", string.Join("; ", list)));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "DummyCompany", string.Join("; ", list)));
             this._connection.Close();
             return list;
         }
@@ -86,7 +86,7 @@
                         dummyCompany = this.GetDummyCompanyFromReader(reader);
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "DummyCompany", dummyCompany));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "DummyCompany", dummyCompany));
             this._connection.Close();
             return dummyCompany;
         }
@@ -104,7 +104,7 @@
         private ObservableCollection<DummyCompany> GetNoPredicateNoOrderBy()
         {
             var result = this.Get().ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", null, null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", null, null,
                 string.Join(";", result)));
             return result;
         }
@@ -113,7 +113,7 @@
             Expression<Func<DummyCompany, bool>> predicate = null)
         {
             var result = this.GetQueryable().Where(predicate).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", predicate,
                 null, string.Join(";", result)));
             return result;
         }
@@ -122,7 +122,7 @@
             Expression<Func<DummyCompany, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", null,
                 orderBy, string.Join(";", result)));
             return result;
         }
@@ -132,7 +132,7 @@
             Expression<Func<DummyCompany, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().Where(predicate).OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "DummyCompany", predicate,
                 orderBy, string.Join(";", result)));
             return result;
         }
@@ -140,7 +140,7 @@
         public DummyCompany Get(Expression<Func<DummyCompany, bool>> predicate)
         {
             var result = this.GetQueryable().Where(predicate).FirstOrDefault();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "DummyCompany", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "DummyCompany", predicate,
                 string.Join(";", result)));
             return result;
         }
@@ -154,7 +154,7 @@
                 this.PrepareCommandInsert(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "DummyCompany", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "DummyCompany", entity, result));
             this._connection.Close();
             return result;
         }
@@ -168,7 +168,7 @@
                 this.PrepareCommandUpdate(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "DummyCompany", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "DummyCompany", entity, result));
             this._connection.Close();
             return result;
         }
@@ -182,7 +182,7 @@
                 this.PrepareDeleteCommand(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "DummyCompany", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "DummyCompany", entity, result));
             this._connection.Close();
             return result;
         }
@@ -206,7 +206,7 @@
                         count = Convert.ToInt32(reader[0].ToString());
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "DummyCompany", null, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "DummyCompany", null, count));
             this._connection.Close();
             return count;
         }
@@ -214,7 +214,7 @@
         private int CountPredicate(Expression<Func<DummyCompany, bool>> predicate = null)
         {
             var count = this.GetQueryable().Where(predicate).Count();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "DummyCompany", predicate, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "DummyCompany", predicate, count));
             return count;
         }
 
@@ -303,7 +303,7 @@
             {
                 command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "DummyCompany"));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "DummyCompany"));
             this._connection.Close();
         }
     }

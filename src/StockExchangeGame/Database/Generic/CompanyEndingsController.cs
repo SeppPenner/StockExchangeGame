@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data.SQLite;
@@ -16,12 +16,11 @@ namespace StockExchangeGame.Database.Generic
     public class CompanyEndingsController : IEntityController<CompanyEndings>
     {
         private readonly SQLiteConnection _connection;
-        private readonly ILogger logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly ILogger logger = Log.ForContext(MethodBase.GetCurrentMethod().DeclaringType);
         private ILanguage _currentLanguage;
 
-        public CompanyEndingsController(ILogger logger, SQLiteConnection connection)
+        public CompanyEndingsController(SQLiteConnection connection)
         {
-            this.logger = logger;
             this._connection = connection;
         }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using System.Windows.Forms;
 using Languages.Implementation;
@@ -12,7 +12,7 @@ namespace StockExchangeGame
     public partial class Main : Form
     {
         private readonly ILanguageManager _lm = new LanguageManager();
-        private readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly Serilog.ILogger _log = Serilog.Log.ForContext(MethodBase.GetCurrentMethod().DeclaringType);
         private IDatabaseAdapter _databaseAdapter;
         private ILanguage _lang;
 
@@ -148,7 +148,7 @@ namespace StockExchangeGame
 
         private void LogError(Exception ex)
         {
-            this._log.Error(ex);
+            this._log.Error(ex, "An error occurred.");
             MessageBox.Show(ex.Message, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

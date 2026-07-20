@@ -14,7 +14,7 @@ namespace StockExchangeGame.Database.Generic
     public class TaxesController : IEntityController<Taxes>
     {
         private readonly SQLiteConnection _connection;
-        private readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly Serilog.ILogger _log = Serilog.Log.ForContext(MethodBase.GetCurrentMethod().DeclaringType);
         private ILanguage _currentLanguage;
 
         public TaxesController(SQLiteConnection connection)
@@ -25,7 +25,7 @@ namespace StockExchangeGame.Database.Generic
         public void SetCurrentLanguage(ILanguage language)
         {
             this._currentLanguage = language;
-            this._log.Info(string.Format(this._currentLanguage.GetWord("LanguageSet"), "Taxes", language.Identifier));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("LanguageSet"), "Taxes", language.Identifier));
         }
 
         public ILanguage GetCurrentLanguage()
@@ -42,7 +42,7 @@ namespace StockExchangeGame.Database.Generic
             {
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("TableCreated"), "Taxes", result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "Taxes", result));
             this._connection.Close();
             return result;
         }
@@ -63,7 +63,7 @@ namespace StockExchangeGame.Database.Generic
                     }
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Taxes", string.Join("; ", list)));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Taxes", string.Join("; ", list)));
             this._connection.Close();
             return list;
         }
@@ -82,7 +82,7 @@ namespace StockExchangeGame.Database.Generic
                         tax = this.GetTaxesFromReader(reader);
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Taxes", tax));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Taxes", tax));
             this._connection.Close();
             return tax;
         }
@@ -100,7 +100,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<Taxes> GetNoPredicateNoOrderBy()
         {
             var result = this.Get().ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", null, null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", null, null,
                 string.Join(";", result)));
             return result;
         }
@@ -108,7 +108,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<Taxes> GetPredicateOnly(Expression<Func<Taxes, bool>> predicate = null)
         {
             var result = this.GetQueryable().Where(predicate).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", predicate, null,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", predicate, null,
                 string.Join(";", result)));
             return result;
         }
@@ -116,7 +116,7 @@ namespace StockExchangeGame.Database.Generic
         private ObservableCollection<Taxes> GetOrderByOnly<TValue>(Expression<Func<Taxes, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", null, orderBy,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", null, orderBy,
                 string.Join(";", result)));
             return result;
         }
@@ -126,7 +126,7 @@ namespace StockExchangeGame.Database.Generic
             Expression<Func<Taxes, TValue>> orderBy = null)
         {
             var result = this.GetQueryable().Where(predicate).OrderBy(orderBy).ToCollection();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetPredicateOrderBy"), "Taxes", predicate,
                 orderBy, string.Join(";", result)));
             return result;
         }
@@ -134,7 +134,7 @@ namespace StockExchangeGame.Database.Generic
         public Taxes Get(Expression<Func<Taxes, bool>> predicate)
         {
             var result = this.GetQueryable().Where(predicate).FirstOrDefault();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "Taxes", predicate,
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSinglePredicate"), "Taxes", predicate,
                 string.Join(";", result)));
             return result;
         }
@@ -148,7 +148,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareCommandInsert(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Taxes", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Taxes", entity, result));
             this._connection.Close();
             return result;
         }
@@ -162,7 +162,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareCommandUpdate(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Taxes", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Taxes", entity, result));
             this._connection.Close();
             return result;
         }
@@ -176,7 +176,7 @@ namespace StockExchangeGame.Database.Generic
                 this.PrepareDeleteCommand(command, entity);
                 result = command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Taxes", entity, result));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Taxes", entity, result));
             this._connection.Close();
             return result;
         }
@@ -200,7 +200,7 @@ namespace StockExchangeGame.Database.Generic
                         count = Convert.ToInt32(reader[0].ToString());
                 }
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Taxes", null, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Taxes", null, count));
             this._connection.Close();
             return count;
         }
@@ -208,7 +208,7 @@ namespace StockExchangeGame.Database.Generic
         private int CountPredicate(Expression<Func<Taxes, bool>> predicate = null)
         {
             var count = this.GetQueryable().Where(predicate).Count();
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Taxes", predicate, count));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Taxes", predicate, count));
             return count;
         }
 
@@ -298,7 +298,7 @@ namespace StockExchangeGame.Database.Generic
             {
                 command.ExecuteNonQuery();
             }
-            this._log.Info(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Taxes"));
+            this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Taxes"));
             this._connection.Close();
         }
     }
