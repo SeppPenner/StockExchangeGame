@@ -8,7 +8,7 @@ the project is not actively developed anymore. It is an application, not a NuGet
 One solution `src/StockExchangeGame.sln`:
 
 - `src/StockExchangeGame/StockExchangeGame.csproj`, `OutputType` `WinExe`, `UseWindowsForms`,
-  `TargetFramework` `net9.0-windows`, `RuntimeIdentifiers` `win-x64`.
+  `TargetFramework` `net11.0-windows`, `RuntimeIdentifiers` `win-x64`.
 - `Database/`: a hand written generic data layer, `Generic/` controllers, `Models/` entities,
   `Attributes/` and `Extensions/`. It uses `EntityFramework`, `sqlite-net` and `System.Data.SQLite`.
 - `Views/` and `Dialogs/`: the Windows Forms UI. `Main.cs` is the main form, `Program.cs` the entry
