@@ -40,6 +40,12 @@ dotnet build src/StockExchangeGame.sln -c Release
 - **The data layer is hand rolled**, not a single ORM. The attributes in `Database/Attributes` drive
   the generic controllers, keep that shape when you touch the database code.
 - **The UI is bilingual** through the two language XML files, a label change has to be made in both.
+- **System.Data.SQLite is on 2.x, the native library comes from `SQLitePCLRaw.lib.e_sqlite3`.**
+  1.0.118 and 1.0.119 are deprecated on nuget.org for critical bugs. The 2.x package is only the
+  managed provider and P/Invokes `e_sqlite3`, it no longer brings `SQLite.Interop.dll`. Without the
+  native package the build succeeds and the first `SQLiteConnection.Open` fails with
+  `DllNotFoundException`. `System.Data.SQLite.Core` (1.0.x only) must not be referenced next to it,
+  it would put a second, older `System.Data.SQLite.dll` into the graph.
 
 ## Releasing
 

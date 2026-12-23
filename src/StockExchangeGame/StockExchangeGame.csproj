@@ -14,17 +14,18 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="EntityFramework" Version="6.5.1" />
-        <PackageReference Include="GitVersion.MsBuild" Version="6.1.0">
+        <PackageReference Include="EntityFramework" Version="6.5.2" />
+        <PackageReference Include="GitVersion.MsBuild" Version="7.0.2">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="HaemmerElectronics.SeppPenner.Language" Version="1.1.6" />
-        <PackageReference Include="Serilog" Version="4.4.0" />
+        <PackageReference Include="HaemmerElectronics.SeppPenner.Language" Version="1.1.9" />
+        <PackageReference Include="Serilog" Version="4.4.2" />
+        <!-- System.Data.SQLite 2.x ships only the managed provider, which loads the native e_sqlite3 library from this package. -->
+        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
         <PackageReference Include="sqlite-net" Version="1.6.292" />
-        <PackageReference Include="System.Data.SQLite" Version="1.0.119" />
-        <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
-        <PackageReference Include="System.Data.SQLite.EF6" Version="1.0.119" />
+        <PackageReference Include="System.Data.SQLite" Version="2.0.5" />
+        <PackageReference Include="System.Data.SQLite.EF6" Version="2.0.3" />
     </ItemGroup>
 
     <ItemGroup>
