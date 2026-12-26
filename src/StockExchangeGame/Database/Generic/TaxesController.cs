@@ -37,13 +37,12 @@ namespace StockExchangeGame.Database.Generic
         {
             int result;
             var sql = this.GetCreateTableSQL();
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "Taxes", result));
-            this._connection.Close();
             return result;
         }
 
@@ -51,7 +50,7 @@ namespace StockExchangeGame.Database.Generic
         {
             var list = new List<Taxes>();
             var sql = "SELECT * FROM Taxes";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 using (var reader = command.ExecuteReader())
@@ -64,7 +63,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Taxes", string.Join("; ", list)));
-            this._connection.Close();
             return list;
         }
 
@@ -72,7 +70,7 @@ namespace StockExchangeGame.Database.Generic
         {
             Taxes tax = null;
             var sql = "SELECT * FROM Taxes WHERE Id = @Id";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 this.PrepareCommandSelect(command, id);
@@ -83,7 +81,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Taxes", tax));
-            this._connection.Close();
             return tax;
         }
 
@@ -142,42 +139,39 @@ namespace StockExchangeGame.Database.Generic
         public int Insert(Taxes entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareCommandInsert(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Taxes", entity, result));
-            this._connection.Close();
             return result;
         }
 
         public int Update(Taxes entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareCommandUpdate(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Taxes", entity, result));
-            this._connection.Close();
             return result;
         }
 
         public int Delete(Taxes entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareDeleteCommand(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Taxes", entity, result));
-            this._connection.Close();
             return result;
         }
 
@@ -190,7 +184,7 @@ namespace StockExchangeGame.Database.Generic
         {
             var count = 0;
             const string sql = "SELECT COUNT(Id) FROM Taxes";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 using (var reader = command.ExecuteReader())
@@ -201,7 +195,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Taxes", null, count));
-            this._connection.Close();
             return count;
         }
 
@@ -240,7 +233,7 @@ namespace StockExchangeGame.Database.Generic
                 CreatedAt = Convert.ToDateTime(reader["CreatedAt"].ToString()),
                 Deleted = Convert.ToBoolean(reader["Deleted"].ToString()),
                 ModifiedAt = Convert.ToDateTime(reader["ModifiedAt"].ToString()),
-                DateTaxWasDue = Convert.ToDateTime(reader["ModifiedAt"].ToString()),
+                DateTaxWasDue = Convert.ToDateTime(reader["DateTaxWasDue"].ToString()),
                 DueInEuro = Convert.ToDouble(reader["DueInEuro"].ToString()),
                 PayedInEuro = Convert.ToDouble(reader["PayedInEuro"].ToString())
             };
@@ -293,13 +286,12 @@ namespace StockExchangeGame.Database.Generic
         public void Truncate()
         {
             const string sql = "DELETE FROM Taxes";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Taxes"));
-            this._connection.Close();
         }
     }
 }

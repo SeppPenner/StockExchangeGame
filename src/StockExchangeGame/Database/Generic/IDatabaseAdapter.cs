@@ -66,5 +66,19 @@ namespace StockExchangeGame.Database.Generic
         int Count<T>(Expression<Func<T, bool>> predicate = null);
 
         void Truncate<T>();
+
+        /// <summary>
+        /// Executes all database calls of the action in one transaction and rolls back on an exception.
+        /// Nested calls join the running transaction.
+        /// </summary>
+        /// <param name="action">The action.</param>
+        void ExecuteInTransaction(Action action);
+
+        /// <summary>
+        /// Physically removes the stock history before a date.
+        /// </summary>
+        /// <param name="olderThan">The first date to keep.</param>
+        /// <returns>The number of removed rows.</returns>
+        int PurgeStockHistory(DateTime olderThan);
     }
 }

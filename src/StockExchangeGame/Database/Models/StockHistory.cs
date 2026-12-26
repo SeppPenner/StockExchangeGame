@@ -10,6 +10,9 @@ namespace StockExchangeGame.Database.Models
 
         private long _stockId;
 
+        /// <summary>Gets or sets the signed price jump announced on this day, or zero without company news.</summary>
+        internal double NewsJump { get; set; }
+
         public DateTime PriceDate
         {
             get => this._priceDate;

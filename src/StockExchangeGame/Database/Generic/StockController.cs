@@ -37,13 +37,12 @@ public class StockController : IEntityController<Stock>
     {
         int result;
         var sql = this.GetCreateTableSQL();
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
         using (var command = new SQLiteCommand(sql, this._connection))
         {
             result = command.ExecuteNonQuery();
         }
         this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "Stock", result));
-        this._connection.Close();
         return result;
     }
 
@@ -51,7 +50,7 @@ public class StockController : IEntityController<Stock>
     {
         var list = new List<Stock>();
         var sql = "SELECT * FROM Stock";
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
         using (var command = new SQLiteCommand(sql, this._connection))
         {
             using (var reader = command.ExecuteReader())
@@ -64,7 +63,6 @@ public class StockController : IEntityController<Stock>
             }
         }
         this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Stock", string.Join("; ", list)));
-        this._connection.Close();
         return list;
     }
 
@@ -72,7 +70,7 @@ public class StockController : IEntityController<Stock>
     {
         Stock stock = null;
         var sql = "SELECT * FROM Stock WHERE Id = @Id";
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
 
         using (var command = new SQLiteCommand(sql, this._connection))
         {
@@ -85,7 +83,6 @@ public class StockController : IEntityController<Stock>
         }
 
         this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Stock", stock));
-        this._connection.Close();
         return stock;
     }
 
@@ -144,7 +141,7 @@ public class StockController : IEntityController<Stock>
     public int Insert(Stock entity)
     {
         int result;
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
 
         using (var command = new SQLiteCommand(this._connection))
         {
@@ -153,35 +150,32 @@ public class StockController : IEntityController<Stock>
         }
 
         this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Stock", entity, result));
-        this._connection.Close();
         return result;
     }
 
     public int Update(Stock entity)
     {
         int result;
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
         using (var command = new SQLiteCommand(this._connection))
         {
             this.PrepareCommandUpdate(command, entity);
             result = command.ExecuteNonQuery();
         }
         this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Stock", entity, result));
-        this._connection.Close();
         return result;
     }
 
     public int Delete(Stock entity)
     {
         int result;
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
         using (var command = new SQLiteCommand(this._connection))
         {
             this.PrepareDeleteCommand(command, entity);
             result = command.ExecuteNonQuery();
         }
         this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Stock", entity, result));
-        this._connection.Close();
         return result;
     }
 
@@ -194,7 +188,7 @@ public class StockController : IEntityController<Stock>
     {
         var count = 0;
         const string sql = "SELECT COUNT(Id) FROM Stock";
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
         using (var command = new SQLiteCommand(sql, this._connection))
         {
             using (var reader = command.ExecuteReader())
@@ -205,7 +199,6 @@ public class StockController : IEntityController<Stock>
             }
         }
         this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Stock", null, count));
-        this._connection.Close();
         return count;
     }
 
@@ -297,12 +290,11 @@ public class StockController : IEntityController<Stock>
     public void Truncate()
     {
         const string sql = "DELETE FROM Stock";
-        this._connection.Open();
+        using var connectionScope = new ConnectionScope(this._connection);
         using (var command = new SQLiteCommand(sql, this._connection))
         {
             command.ExecuteNonQuery();
         }
         this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Stock"));
-        this._connection.Close();
     }
 }

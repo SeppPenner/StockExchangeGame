@@ -1,622 +1,275 @@
-﻿namespace StockExchangeGame.DummyData
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="DummyDataGenerator.cs" company="Hämmer Electronics">
+//   Copyright (c) All rights reserved.
+// </copyright>
+// <summary>
+//   Generates the initial stock market and portfolios for a new game.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace StockExchangeGame.DummyData;
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using StockExchangeGame.Database.Generic;
+using StockExchangeGame.Database.Models;
+using StockExchangeGame.Game;
+
+/// <summary>Replaces the saved game with a seeded market and opponent portfolios.</summary>
+public class DummyDataGenerator : IDummyDataGenerator
 {
-    using System;
-    using System.Collections.Generic;
+    private const int HistoryDays = 180;
+    private const double MinimumPrice = 2;
+    private const double MaximumPrice = 600;
 
-    using StockExchangeGame.Database.Generic;
-    using StockExchangeGame.Database.Models;
+    private readonly IDatabaseAdapter databaseAdapter;
+    private readonly Random random;
 
-    public class DummyDataGenerator : IDummyDataGenerator
+    /// <summary>Initializes a new instance of the <see cref="DummyDataGenerator"/> class.</summary>
+    /// <param name="databaseAdapter">The database whose saved game will be replaced.</param>
+    /// <param name="random">The random source for price movements and opponent portfolios.</param>
+    public DummyDataGenerator(IDatabaseAdapter databaseAdapter, Random random)
     {
-        private readonly IDatabaseAdapter _databaseAdapter;
+        this.databaseAdapter = databaseAdapter;
+        this.random = random;
+    }
 
-        public DummyDataGenerator(IDatabaseAdapter databaseAdapter)
+    /// <inheritdoc />
+    public void GenerateDummyData(string playerName, DateTime gameDate)
+    {
+        var date = gameDate.Date;
+        var firstDate = date.AddDays(1 - HistoryDays);
+        var player = new Merchant
         {
-            this._databaseAdapter = databaseAdapter;
+            Id = GameRules.PlayerMerchantId,
+            Name = playerName.Trim(),
+            LiquidFundsInEuro = GameRules.StartCash,
+            CreatedAt = date
+        };
+
+        this.databaseAdapter.ExecuteInTransaction(() =>
+        {
+            this.TruncateTables();
+            this.InsertLookupRows(firstDate);
+
+            var listings = this.InsertMarketsAndCreateListings(firstDate, date);
+            var (purchases, sales) = this.InsertMerchantsAndCreateTrades(player, firstDate, listings);
+            this.databaseAdapter.Insert(listings.Select(listing => listing.Stock).ToList());
+            this.databaseAdapter.Insert(listings.SelectMany(listing => listing.History).ToList());
+            this.databaseAdapter.Insert(purchases);
+            this.databaseAdapter.Insert(sales);
+        });
+    }
+
+    /// <summary>Clears the saved game and lookup tables.</summary>
+    private void TruncateTables()
+    {
+        this.databaseAdapter.Truncate<Bought>();
+        this.databaseAdapter.Truncate<Sold>();
+        this.databaseAdapter.Truncate<Taxes>();
+        this.databaseAdapter.Truncate<DummyCompany>();
+        this.databaseAdapter.Truncate<StockHistory>();
+        this.databaseAdapter.Truncate<Stock>();
+        this.databaseAdapter.Truncate<StockMarket>();
+        this.databaseAdapter.Truncate<Merchant>();
+        this.databaseAdapter.Truncate<Names>();
+        this.databaseAdapter.Truncate<Surnames>();
+        this.databaseAdapter.Truncate<CompanyNames>();
+        this.databaseAdapter.Truncate<CompanyEndings>();
+    }
+
+    /// <summary>Populates the name and company ending tables.</summary>
+    private void InsertLookupRows(DateTime createdAt)
+    {
+        this.InsertLookupRows(SampleData.Names, createdAt, name => new Names { Name = name });
+        this.InsertLookupRows(SampleData.Surnames, createdAt, name => new Surnames { Name = name });
+        this.InsertLookupRows(SampleData.CompanyNames, createdAt, name => new CompanyNames { Name = name });
+        this.InsertLookupRows(SampleData.CompanyEndings, createdAt, name => new CompanyEndings { Name = name });
+    }
+
+    /// <summary>Inserts consecutive lookup rows in the order of the supplied names.</summary>
+    private void InsertLookupRows<T>(string[] names, DateTime createdAt, Func<string, T> createRow)
+        where T : AbstractEntity
+    {
+        var rows = new List<T>(names.Length);
+        foreach (var name in names)
+        {
+            var row = createRow(name);
+            row.Id = rows.Count + 1;
+            row.CreatedAt = createdAt;
+            rows.Add(row);
         }
 
-        private List<Sold> GenerateSolds { get; } = new List<Sold>
-        {
-            new Sold
-            {
-                Id = 0,
-                StockId = 2,
-                Amount = 300,
-                MerchantId = 0,
-                ValuePerStockInEuro = 150,
-                DateSold = DateTime.Now,
-                Deleted = false
-            },
-            new Sold
-            {
-                Id = 1,
-                StockId = 2,
-                Amount = 150,
-                MerchantId = 0,
-                ValuePerStockInEuro = 190,
-                DateSold = DateTime.Now.AddDays(-1),
-                Deleted = false
-            },
-            new Sold
-            {
-                Id = 2,
-                StockId = 1,
-                Amount = 100,
-                MerchantId = 1,
-                ValuePerStockInEuro = 320,
-                DateSold = DateTime.Now.AddMonths(-1),
-                Deleted = false
-            }
-        };
+        this.databaseAdapter.Insert(rows);
+    }
 
-        private List<Bought> GenerateBoughts { get; } = new List<Bought>
+    /// <summary>Inserts the markets and builds each listing with its price history.</summary>
+    private List<(Stock Stock, StockHistory[] History)> InsertMarketsAndCreateListings(DateTime firstDate, DateTime date)
+    {
+        var listings = new List<(Stock Stock, StockHistory[] History)>();
+        for (var index = 0; index < SampleData.Markets.Length; index++)
         {
-            new Bought
-            {
-                Id = 0,
-                StockId = 0,
-                Amount = 100,
-                MerchantId = 0,
-                ValuePerStockInEuro = 100,
-                DateBought = DateTime.Now,
-                Deleted = false
-            },
-            new Bought
-            {
-                Id = 1,
-                StockId = 0,
-                Amount = 250,
-                MerchantId = 0,
-                ValuePerStockInEuro = 170,
-                DateBought = DateTime.Now,
-                Deleted = false
-            },
-            new Bought
-            {
-                Id = 2,
-                StockId = 1,
-                Amount = 500,
-                MerchantId = 1,
-                ValuePerStockInEuro = 300,
-                DateBought = DateTime.Now,
-                Deleted = false
-            }
-        };
+            var market = SampleData.Markets[index];
+            var marketId = index + 1;
+            this.databaseAdapter.Insert(new StockMarket { Id = marketId, Name = market.Name, CreatedAt = firstDate });
 
-        private List<StockHistory> GenerateStockHistories { get; } = new List<StockHistory>
-        {
-            new StockHistory
+            foreach (var profile in market.Listings)
             {
-                Id = 0,
-                StockId = 0,
-                PriceDate = DateTime.Now,
-                PricePerStock = 100,
-                Deleted = false
-            },
-            new StockHistory
-            {
-                Id = 1,
-                StockId = 0,
-                PriceDate = DateTime.Now.AddMonths(-1),
-                PricePerStock = 300,
-                Deleted = false
-            },
-            new StockHistory
-            {
-                Id = 2,
-                StockId = 0,
-                PriceDate = DateTime.Now.AddMonths(-2),
-                PricePerStock = 170,
-                Deleted = false
+                var stock = new Stock
+                {
+                    Id = listings.Count + 1,
+                    StockMarketId = marketId,
+                    Name = profile.Name,
+                    Total = profile.TotalShares,
+                    CreatedAt = firstDate
+                };
+                listings.Add((stock, this.CreateHistory(stock.Id, profile, date)));
             }
-        };
-
-        private List<StockMarket> GenerateStockMarkets { get; } = new List<StockMarket>
-        {
-            new StockMarket
-            {
-                Id = 0,
-                Name = "New York stock exchange",
-                Deleted = false
-            },
-            new StockMarket
-            {
-                Id = 1,
-                Name = "Japan stock exchange",
-                Deleted = false
-            },
-            new StockMarket
-            {
-                Id = 2,
-                Name = "Frankfurter Börse",
-                Deleted = false
-            }
-        };
-
-        private List<Taxes> GenerateTaxes { get; } = new List<Taxes>
-        {
-            new Taxes
-            {
-                Id = 0,
-                DateTaxWasDue = DateTime.Now,
-                DueInEuro = 1000,
-                MerchantId = 0,
-                PayedInEuro = 0,
-                Deleted = false
-            },
-            new Taxes
-            {
-                Id = 1,
-                DateTaxWasDue = DateTime.Now,
-                DueInEuro = 2000,
-                MerchantId = 1,
-                PayedInEuro = 20,
-                Deleted = false
-            },
-            new Taxes
-            {
-                Id = 2,
-                DateTaxWasDue = DateTime.Now,
-                DueInEuro = 5000,
-                MerchantId = 2,
-                PayedInEuro = 100,
-                Deleted = false
-            }
-        };
-
-        private List<DummyCompany> GenerateDummyCompanies { get; } = new List<DummyCompany>
-        {
-            new DummyCompany
-            {
-                Id = 0,
-                Name = "Secure Bank OHG",
-                Deleted = false
-            },
-            new DummyCompany
-            {
-                Id = 1,
-                Name = "Alibaba Ihali eG",
-                Deleted = false
-            },
-            new DummyCompany
-            {
-                Id = 2,
-                Name = "Winklmoser EWIV",
-                Deleted = false
-            }
-        };
-
-        private List<Surnames> GenerateSurnames { get; } = new List<Surnames>
-        {
-            new Surnames
-            {
-                Id = 0,
-                Name = "Meier",
-                Deleted = false
-            },
-            new Surnames
-            {
-                Id = 1,
-                Name = "Huber",
-                Deleted = false
-            },
-            new Surnames
-            {
-                Id = 2,
-                Name = "Winklmoser",
-                Deleted = false
-            }
-        };
-
-        private List<Names> GenerateNames { get; } = new List<Names>
-        {
-            new Names
-            {
-                Id = 0,
-                Name = "Hans",
-                Deleted = false
-            },
-            new Names
-            {
-                Id = 1,
-                Name = "Franz",
-                Deleted = false
-            },
-            new Names
-            {
-                Id = 2,
-                Name = "Detlev",
-                Deleted = false
-            }
-        };
-
-        private List<Merchant> GenerateMerchants { get; } = new List<Merchant>
-        {
-            new Merchant
-            {
-                Id = 0,
-                Name = "Sepp Meier",
-                Deleted = false,
-                LiquidFundsInEuro = 150000
-            },
-            new Merchant
-            {
-                Id = 1,
-                Name = "Jack Swagger",
-                Deleted = false,
-                LiquidFundsInEuro = 120000
-            },
-            new Merchant
-            {
-                Id = 2,
-                Name = "Bill Gates",
-                Deleted = false,
-                LiquidFundsInEuro = 130000
-            }
-        };
-
-        private List<CompanyNames> GenerateCompanyNames { get; } = new List<CompanyNames>
-        {
-            new CompanyNames
-            {
-                Id = 0,
-                Name = "Alphabet",
-                Deleted = false
-            },
-            new CompanyNames
-            {
-                Id = 1,
-                Name = "Hans Meier",
-                Deleted = false
-            },
-            new CompanyNames
-            {
-                Id = 2,
-                Name = "Tesla Motors",
-                Deleted = false
-            }
-        };
-
-        private List<CompanyEndings> GenerateCompanyEndings { get; } = new List<CompanyEndings>
-        {
-            new CompanyEndings
-            {
-                Id = 0,
-                Name = "e.K.",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 1,
-                Name = "e. Kfm.",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 2,
-                Name = "e. Kfr.",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 3,
-                Name = "OHG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 4,
-                Name = "EWIV",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 5,
-                Name = "KG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 6,
-                Name = "GmbH",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 7,
-                Name = "gGmbH",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 8,
-                Name = "UG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 9,
-                Name = "AG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 10,
-                Name = "SE",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 11,
-                Name = "VVaG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 12,
-                Name = "eG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 13,
-                Name = "SCE",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 14,
-                Name = "eGmbH",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 15,
-                Name = "eGmuH",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 16,
-                Name = "KGaA",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 17,
-                Name = " GmbH & Co.KG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 18,
-                Name = "AG & Co.KG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 19,
-                Name = "GmbH & Co.KGaA",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 20,
-                Name = "AG & Co.KGaA",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 21,
-                Name = "GbR",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 22,
-                Name = "SUP",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 23,
-                Name = "Limited & Co.KG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 24,
-                Name = "Stiftung & Co.KG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 25,
-                Name = "Stiftung GmbH & Co.KG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 26,
-                Name = "UG(haftungsbeschränkt) & Co.KG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 27,
-                Name = "Eigenbetrieb",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 28,
-                Name = "Einzelunternehmen",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 29,
-                Name = "e.V.",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 30,
-                Name = "AöR",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 31,
-                Name = "KöR",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 32,
-                Name = "Regiebetrieb",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 33,
-                Name = "Stiftung",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 34,
-                Name = "gAG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 35,
-                Name = "InvAG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 36,
-                Name = "KGaA",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 37,
-                Name = "GmbH & Co.OHG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 38,
-                Name = "AG & Co.OHG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 39,
-                Name = "Partenreederei",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 40,
-                Name = "PartG",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 41,
-                Name = "PartG mbB",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 42,
-                Name = "Stille Gesellschaft",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 43,
-                Name = "SE & Co.KGaA",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 44,
-                Name = "PartG mbB",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 45,
-                Name = "Stiftung & Co.KGaA",
-                Deleted = false
-            },
-            new CompanyEndings
-            {
-                Id = 46,
-                Name = "REIT-AG",
-                Deleted = false
-            }
-        };
-
-        private List<Stock> GenerateStocks { get; } = new List<Stock>
-        {
-            new Stock
-            {
-                Id = 0,
-                Name = "Alphabet Inc.",
-                Total = 1000,
-                Used = 350,
-                StockMarketId = 0,
-                Deleted = false
-            },
-            new Stock
-            {
-                Id = 1,
-                Name = "Apple Inc.",
-                Total = 900,
-                Used = 500,
-                StockMarketId = 0,
-                Deleted = false
-            },
-            new Stock
-            {
-                Id = 2,
-                Name = "Tesla Motors",
-                Total = 700,
-                Used = 0,
-                StockMarketId = 0,
-                Deleted = false
-            },
-            new Stock
-            {
-                Id = 3,
-                Name = "Fuihatsui Inc.",
-                Total = 1900,
-                Used = 0,
-                StockMarketId = 1,
-                Deleted = false
-            }
-        };
-
-        public void GenerateDummyData()
-        {
-            var boughts = this._databaseAdapter.Insert(this.GenerateBoughts);
-            var companyEndings = this._databaseAdapter.Insert(this.GenerateCompanyEndings);
-            var companyNames = this._databaseAdapter.Insert(this.GenerateCompanyNames);
-            var dummyCompanies = this._databaseAdapter.Insert(this.GenerateDummyCompanies);
-            var merchants = this._databaseAdapter.Insert(this.GenerateMerchants);
-            var names = this._databaseAdapter.Insert(this.GenerateNames);
-            var solds = this._databaseAdapter.Insert(this.GenerateSolds);
-            var stocks = this._databaseAdapter.Insert(this.GenerateStocks);
-            var stockHistories = this._databaseAdapter.Insert(this.GenerateStockHistories);
-            var stockMarkets = this._databaseAdapter.Insert(this.GenerateStockMarkets);
-            var surnames = this._databaseAdapter.Insert(this.GenerateSurnames);
-            var taxes = this._databaseAdapter.Insert(this.GenerateTaxes);
         }
+
+        return listings;
+    }
+
+    /// <summary>Builds a price walk backward from the starting quote, keeping the rows in date order.</summary>
+    private StockHistory[] CreateHistory(long stockId, SampleData.Listing profile, DateTime date)
+    {
+        var history = new StockHistory[HistoryDays];
+        var price = profile.ReferencePrice * (0.95 + 0.10 * this.random.NextDouble());
+        for (var day = HistoryDays - 1; day >= 0; day--)
+        {
+            history[day] = new StockHistory
+            {
+                Id = (stockId - 1) * HistoryDays + day + 1,
+                StockId = stockId,
+                PriceDate = date,
+                PricePerStock = Math.Round(price, 2),
+                CreatedAt = date
+            };
+
+            if (day > 0)
+            {
+                // Two samples make small price moves more common than large ones.
+                var noise = this.random.NextDouble() - this.random.NextDouble();
+                price /= 1 + profile.DailyDrift + noise * profile.DailyVolatility;
+
+                // Reflect at the price limits so the walk can move again immediately.
+                if (price < MinimumPrice)
+                {
+                    price = 2 * MinimumPrice - price;
+                }
+                else if (price > MaximumPrice)
+                {
+                    price = 2 * MaximumPrice - price;
+                }
+
+                date = date.AddDays(-1);
+            }
+        }
+
+        return history;
+    }
+
+    /// <summary>Inserts merchants and their ancillary records and builds their historical trades.</summary>
+    private (List<Bought> Purchases, List<Sold> Sales) InsertMerchantsAndCreateTrades(
+        Merchant player, DateTime firstDate, List<(Stock Stock, StockHistory[] History)> listings)
+    {
+        this.databaseAdapter.Insert(player);
+        var purchases = new List<Bought>();
+        var sales = new List<Sold>();
+        var portfolios = listings.ToArray();
+        this.random.Shuffle(portfolios);
+        var positionsPerOpponent = portfolios.Length / SampleData.Opponents.Length;
+
+        var companyNames = SampleData.CompanyNames.ToArray();
+        this.random.Shuffle(companyNames);
+        var taxId = 0;
+        for (var index = 0; index < SampleData.Opponents.Length; index++)
+        {
+            var merchantId = GameRules.PlayerMerchantId + index + 1;
+            this.databaseAdapter.Insert(new Merchant
+            {
+                Id = merchantId,
+                Name = SampleData.Opponents[index],
+                LiquidFundsInEuro = this.random.Next(35_000, 180_001),
+                CreatedAt = firstDate
+            });
+
+            for (var position = 0; position < positionsPerOpponent; position++)
+            {
+                var listing = portfolios[index * positionsPerOpponent + position];
+                this.AddPosition(merchantId, listing, position % 2 == 0, purchases, sales);
+            }
+
+            var companyEndings = SampleData.DummyCompanyEndings;
+            var ending = companyEndings[this.random.Next(companyEndings.Length)];
+            this.databaseAdapter.Insert(new DummyCompany
+            {
+                Id = index + 1,
+                MerchantId = merchantId,
+                Name = $"{companyNames[index]} {ending}",
+                SumInEuro = this.random.Next(2_000, 20_001),
+                Active = true,
+                CreatedAt = firstDate.AddDays(this.random.Next(HistoryDays))
+            });
+
+            if (index % 2 == 0)
+            {
+                var tax = this.random.Next(200, 3_001);
+                var dueDate = firstDate.AddDays(this.random.Next(HistoryDays));
+                this.databaseAdapter.Insert(new Taxes
+                {
+                    Id = ++taxId,
+                    MerchantId = merchantId,
+                    DueInEuro = tax,
+                    PayedInEuro = tax,
+                    DateTaxWasDue = dueDate,
+                    CreatedAt = dueDate
+                });
+            }
+        }
+
+        return (purchases, sales);
+    }
+
+    /// <summary>Seeds a purchase and an optional later partial sale at their historical prices.</summary>
+    private void AddPosition(long merchantId, (Stock Stock, StockHistory[] History) listing,
+        bool hasSale, List<Bought> purchases, List<Sold> sales)
+    {
+        var (stock, history) = listing;
+        var purchaseDay = this.random.Next(0, HistoryDays - 30);
+        var purchase = history[purchaseDay];
+        var budget = this.random.Next(4_000, 45_001);
+        // Each listing is assigned once. A quarter of its shares plus a possible sale stays within 40%.
+        var held = Math.Min(stock.Total / 4, (long)(budget / history[^1].PricePerStock));
+        var sold = hasSale ? this.random.NextInt64(1, held / 2 + 1) : 0;
+        purchases.Add(new Bought
+        {
+            Id = purchases.Count + 1,
+            MerchantId = merchantId,
+            StockId = stock.Id,
+            Amount = held + sold,
+            DateBought = purchase.PriceDate,
+            CreatedAt = purchase.PriceDate,
+            ValuePerStockInEuro = purchase.PricePerStock
+        });
+
+        if (hasSale)
+        {
+            var sale = history[this.random.Next(purchaseDay + 1, HistoryDays)];
+            sales.Add(new Sold
+            {
+                Id = sales.Count + 1,
+                MerchantId = merchantId,
+                StockId = stock.Id,
+                Amount = sold,
+                DateSold = sale.PriceDate,
+                CreatedAt = sale.PriceDate,
+                ValuePerStockInEuro = sale.PricePerStock
+            });
+        }
+
+        stock.Used = held;
     }
 }

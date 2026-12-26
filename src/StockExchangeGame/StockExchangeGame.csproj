@@ -29,6 +29,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <InternalsVisibleTo Include="StockExchangeGame.Tests" />
         <None Update="languages\de-DE.xml">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>

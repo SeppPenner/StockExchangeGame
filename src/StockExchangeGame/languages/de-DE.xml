@@ -1,0 +1,723 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Language xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <Identifier>de-DE</Identifier> <!--According to https://msdn.microsoft.com/de-de/library/ee825488(v=cs.20).aspx-->
+	<Name>Deutsch</Name>
+	<Words>
+		<Word>
+			<Key>SelectLanguage</Key>
+			<Value>Bitte wählen Sie eine Sprache aus</Value>
+		</Word>
+		<Word>
+			<Key>ErrorInDatabaseInit</Key>
+			<Value>Ein Fehler trat bei der Initialisierung der Datenbank auf. Siehe Log für weitere Details.</Value>
+		</Word>
+		<Word>
+			<Key>CurrentViewCannotBeClosed</Key>
+			<Value>Die aktuelle Ansicht kann nicht geschlossen werden.</Value>
+		</Word>
+		<Word>
+			<Key>TableCreated</Key>
+			<Value>Die Tabellenerstellung für Tabelle "{0}" endete mit dem Ergebniscode: "{1}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGet</Key>
+			<Value>Get() wurde für den Typ "{0}" für die Liste an Elementen "{1}" angewendet.</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGetSingle</Key>
+			<Value>Get() wurde für den Typ "{0}" für das Element "{1}" angewendet.</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedInsert</Key>
+			<Value>Insert() wurde für den Typ "{0}" für das Element "{1}" angewendet. Ergebnis: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedUpdate</Key>
+			<Value>Update() wurde für den Typ "{0}" für das Element "{1}" angewendet. Ergebnis: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedDelete</Key>
+			<Value>Delete() wurde für den Typ "{0}" für das Element "{1}" angewendet. Ergebnis: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedCountSimple</Key>
+			<Value>Count() wurde für den Typ "{0}" angewendet. Ergebnis: "{1}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedCount</Key>
+			<Value>Count() wurde für den Typ "{0}" mit dem Predicate "{1}" angewendet. Ergebnis: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>LanguageSet</Key>
+			<Value>Die Sprache wurde für den Typ "{0}" auf "{1}" gesetzt.</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGetPredicateOrderBy</Key>
+			<Value>Get() wurde für den Typ "{0}" mit dem Predicate "{1}" und der OrderBy-Klausel "{2}" angewendet. Ergebnis: {3}.</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGetSinglePredicate</Key>
+			<Value>Get() wurde für den Typ "{0}" mit dem Predicate "{1}" angewendet. Ergebnis: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedTruncate</Key>
+			<Value>Truncate() wurde für den Typ "{0}" angewendet.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood1</Key>
+			<Value>{0} meldet starke Quartalszahlen. Die Aktie steigt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood2</Key>
+			<Value>{0} gewinnt einen Großauftrag. Die Aktie steigt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood3</Key>
+			<Value>{0} hebt seine Gewinnprognose an. Die Aktie steigt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood4</Key>
+			<Value>Ein neues Produkt von {0} verkauft sich besser als erwartet. Die Aktie steigt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood5</Key>
+			<Value>{0} erschließt einen neuen Absatzmarkt. Die Aktie steigt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood6</Key>
+			<Value>{0} senkt seine Betriebskosten. Die Aktie steigt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad1</Key>
+			<Value>{0} verfehlt seine Gewinnziele. Die Aktie fällt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad2</Key>
+			<Value>{0} verliert einen Großkunden. Die Aktie fällt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad3</Key>
+			<Value>{0} senkt seine Gewinnprognose. Die Aktie fällt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad4</Key>
+			<Value>{0} ruft ein Produkt zurück. Die Aktie fällt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad5</Key>
+			<Value>Lieferengpässe bremsen die Produktion bei {0}. Die Aktie fällt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad6</Key>
+			<Value>{0} verschiebt eine wichtige Produkteinführung. Die Aktie fällt um {1} %.</Value>
+		</Word>
+		<Word>
+			<Key>NewsMarketCrash</Key>
+			<Value>Ein Börsencrash lässt die Kurse weltweit fallen.</Value>
+		</Word>
+		<Word>
+			<Key>NewsMarketBoom</Key>
+			<Value>Ein Börsenboom treibt die Kurse weltweit nach oben.</Value>
+		</Word>
+		<Word>
+			<Key>NewsAudit</Key>
+			<Value>Eine Betriebsprüfung hat das Guthaben der Briefkastenfirma {0} reduziert.</Value>
+		</Word>
+		<Word>
+			<Key>NewsTaxCollected</Key>
+			<Value>Das Finanzamt hat überfällige Steuern von deinem Bargeld eingezogen.</Value>
+		</Word>
+		<Word>
+			<Key>NewsTaxDueSoon</Key>
+			<Value>Eine Steuerforderung wird in drei Tagen fällig.</Value>
+		</Word>
+		<Word>
+			<Key>GameSaveFailed</Key>
+			<Value>Die Aktion konnte nicht gespeichert werden. Bitte versuche es erneut.</Value>
+		</Word>
+		<Word>
+			<Key>ResultSuccess</Key>
+			<Value>Die Aktion wurde ausgeführt.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInvalidAmount</Key>
+			<Value>Bitte gib eine gültige Aktienanzahl ein.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInvalidSum</Key>
+			<Value>Bitte gib einen gültigen Betrag größer als null ein.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInvalidName</Key>
+			<Value>Bitte wähle einen gültigen, noch nicht verwendeten Namen.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInsufficientFunds</Key>
+			<Value>Dein Bargeld reicht dafür nicht aus.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotEnoughSharesAvailable</Key>
+			<Value>So viele Aktien sind am Markt nicht verfügbar.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotEnoughSharesOwned</Key>
+			<Value>Du besitzt nicht genug Aktien.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotEnoughCompanyFunds</Key>
+			<Value>Das Guthaben der Firma reicht dafür nicht aus.</Value>
+		</Word>
+		<Word>
+			<Key>ResultStakeTooSmall</Key>
+			<Value>Deine Beteiligung ist für eine Kapitalerhöhung zu klein.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotFound</Key>
+			<Value>Der gewählte Eintrag ist nicht mehr verfügbar.</Value>
+		</Word>
+		<Word>
+			<Key>ResultGameOver</Key>
+			<Value>Das Spiel ist vorbei. Du kannst ein neues Spiel starten.</Value>
+		</Word>
+		<Word>
+			<Key>CheatNone</Key>
+			<Value>Dieser Cheatcode wurde nicht erkannt.</Value>
+		</Word>
+		<Word>
+			<Key>CheatMoney</Key>
+			<Value>Du hast {0} steuerfrei erhalten.</Value>
+		</Word>
+		<Word>
+			<Key>CheatTaxesCleared</Key>
+			<Value>Deine offenen Steuern wurden erlassen.</Value>
+		</Word>
+		<Word>
+			<Key>CheatBullMarket</Key>
+			<Value>Alle Aktienkurse sind um 20 % gestiegen.</Value>
+		</Word>
+		<Word>
+			<Key>CheatBearMarket</Key>
+			<Value>Alle Aktienkurse sind um 20 % gefallen.</Value>
+		</Word>
+		<Word>
+			<Key>MainTitle</Key>
+			<Value>Börsenspiel</Value>
+		</Word>
+		<Word>
+			<Key>MainSaveInUse</Key>
+			<Value>Dieser Spielstand ist bereits in einem anderen Spielfenster geöffnet.</Value>
+		</Word>
+		<Word>
+			<Key>MainStartupError</Key>
+			<Value>Das Spiel konnte nicht geöffnet werden.</Value>
+		</Word>
+		<Word>
+			<Key>MainPlayer</Key>
+			<Value>Spieler</Value>
+		</Word>
+		<Word>
+			<Key>MainDate</Key>
+			<Value>Spieltag</Value>
+		</Word>
+		<Word>
+			<Key>MainCash</Key>
+			<Value>Bargeld</Value>
+		</Word>
+		<Word>
+			<Key>MainPortfolio</Key>
+			<Value>Depotwert</Value>
+		</Word>
+		<Word>
+			<Key>MainNetWorth</Key>
+			<Value>Nettovermögen</Value>
+		</Word>
+		<Word>
+			<Key>MainGoal</Key>
+			<Value>Vermögensziel</Value>
+		</Word>
+		<Word>
+			<Key>MainGoalProgress</Key>
+			<Value>{0:P1} von {1}</Value>
+		</Word>
+		<Word>
+			<Key>MainCheater</Key>
+			<Value>Cheater</Value>
+		</Word>
+		<Word>
+			<Key>MainPlay</Key>
+			<Value>Start</Value>
+		</Word>
+		<Word>
+			<Key>MainPause</Key>
+			<Value>Pause</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeed</Key>
+			<Value>Tempo</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeedNormal</Key>
+			<Value>1×</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeedDouble</Key>
+			<Value>2×</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeedFast</Key>
+			<Value>5×</Value>
+		</Word>
+		<Word>
+			<Key>MainNextDay</Key>
+			<Value>Nächster Tag</Value>
+		</Word>
+		<Word>
+			<Key>MainNewGame</Key>
+			<Value>Neues Spiel</Value>
+		</Word>
+		<Word>
+			<Key>MainMarket</Key>
+			<Value>Markt</Value>
+		</Word>
+		<Word>
+			<Key>MainPersonal</Key>
+			<Value>Mein Depot</Value>
+		</Word>
+		<Word>
+			<Key>MainRanking</Key>
+			<Value>Rangliste</Value>
+		</Word>
+		<Word>
+			<Key>MainNews</Key>
+			<Value>Nachrichten</Value>
+		</Word>
+		<Word>
+			<Key>MainLanguage</Key>
+			<Value>Sprache</Value>
+		</Word>
+		<Word>
+			<Key>MainHelp</Key>
+			<Value>Hilfe</Value>
+		</Word>
+		<Word>
+			<Key>MainLatestNews</Key>
+			<Value>Aktuell: {0}</Value>
+		</Word>
+		<Word>
+			<Key>MainNoNews</Key>
+			<Value>Noch keine Nachrichten.</Value>
+		</Word>
+		<Word>
+			<Key>MainClose</Key>
+			<Value>Schließen</Value>
+		</Word>
+		<Word>
+			<Key>MainHelpTitle</Key>
+			<Value>So funktioniert das Börsenspiel</Value>
+		</Word>
+		<Word>
+			<Key>MainHelpText</Key>
+			<Value>Kaufe und verkaufe Aktien, um das angezeigte Vermögensziel zu erreichen. Unter „Markt“ findest du Kurse und kannst handeln. In „Mein Depot“ behältst du Anlagen und offene Steuern im Blick. Lass die Zeit laufen oder gehe einen Tag weiter. Firmennachrichten wirken meist noch einige Tage nach, schnelles Reagieren lohnt sich. Gewinne werden mit 25 % besteuert, zahle rechtzeitig, sonst wird es teurer. Es gibt auch geheime Codes.</Value>
+		</Word>
+		<Word>
+			<Key>MainGoalTitle</Key>
+			<Value>Ziel erreicht</Value>
+		</Word>
+		<Word>
+			<Key>MainGoalMessage</Key>
+			<Value>Du hast das Vermögensziel erreicht. Du kannst dein Spiel fortsetzen oder ein neues beginnen.</Value>
+		</Word>
+		<Word>
+			<Key>MainBankruptTitle</Key>
+			<Value>Bankrott</Value>
+		</Word>
+		<Word>
+			<Key>MainBankruptMessage</Key>
+			<Value>Dein Spiel ist beendet. Möchtest du ein neues Spiel beginnen?</Value>
+		</Word>
+		<Word>
+			<Key>MarketAllMarkets</Key>
+			<Value>Alle Börsen</Value>
+		</Word>
+		<Word>
+			<Key>MarketSearch</Key>
+			<Value>Unternehmen suchen</Value>
+		</Word>
+		<Word>
+			<Key>MarketStockName</Key>
+			<Value>Unternehmen</Value>
+		</Word>
+		<Word>
+			<Key>MarketExchange</Key>
+			<Value>Börse</Value>
+		</Word>
+		<Word>
+			<Key>MarketPrice</Key>
+			<Value>Kurs</Value>
+		</Word>
+		<Word>
+			<Key>MarketChange</Key>
+			<Value>Änd. %</Value>
+		</Word>
+		<Word>
+			<Key>MarketAvailable</Key>
+			<Value>Verfügbar</Value>
+		</Word>
+		<Word>
+			<Key>MarketOwned</Key>
+			<Value>Bestand</Value>
+		</Word>
+		<Word>
+			<Key>MarketTotalShares</Key>
+			<Value>Aktien gesamt</Value>
+		</Word>
+		<Word>
+			<Key>MarketPriceHistory</Key>
+			<Value>Kursverlauf</Value>
+		</Word>
+		<Word>
+			<Key>MarketHistoryRange</Key>
+			<Value>Zeitraum für den Kursverlauf</Value>
+		</Word>
+		<Word>
+			<Key>MarketHistoryDays</Key>
+			<Value>{0} Tage</Value>
+		</Word>
+		<Word>
+			<Key>MarketBuy</Key>
+			<Value>Kaufen</Value>
+		</Word>
+		<Word>
+			<Key>MarketSell</Key>
+			<Value>Verkaufen</Value>
+		</Word>
+		<Word>
+			<Key>MarketNoQuotes</Key>
+			<Value>Keine passenden Aktien gefunden.</Value>
+		</Word>
+		<Word>
+			<Key>MarketNoSelection</Key>
+			<Value>Keine Aktie ausgewählt</Value>
+		</Word>
+		<Word>
+			<Key>MarketNoHistory</Key>
+			<Value>Keine Kurshistorie verfügbar.</Value>
+		</Word>
+		<Word>
+			<Key>RankingTitle</Key>
+			<Value>Rangliste</Value>
+		</Word>
+		<Word>
+			<Key>RankingRank</Key>
+			<Value>Rang</Value>
+		</Word>
+		<Word>
+			<Key>RankingTrader</Key>
+			<Value>Person</Value>
+		</Word>
+		<Word>
+			<Key>RankingNetWorth</Key>
+			<Value>Nettovermögen</Value>
+		</Word>
+		<Word>
+			<Key>RankingPlayer</Key>
+			<Value>{0} (du)</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewTitle</Key>
+			<Value>Nachrichten</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewDate</Key>
+			<Value>Datum</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewHeadline</Key>
+			<Value>Meldung</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewEmpty</Key>
+			<Value>Es gibt noch keine Nachrichten für dieses Spiel.</Value>
+		</Word>
+		<Word>
+			<Key>NewGameTitle</Key>
+			<Value>Neues Spiel</Value>
+		</Word>
+		<Word>
+			<Key>NewGameDescription</Key>
+			<Value>Ein neues Spiel ersetzt den aktuellen Spielstand. Gib deinen Namen ein, um ein neues Spiel zu beginnen.</Value>
+		</Word>
+		<Word>
+			<Key>NewGamePlayerName</Key>
+			<Value>Dein Name</Value>
+		</Word>
+		<Word>
+			<Key>NewGameStart</Key>
+			<Value>Spiel starten</Value>
+		</Word>
+		<Word>
+			<Key>NewGameCancel</Key>
+			<Value>Abbrechen</Value>
+		</Word>
+		<Word>
+			<Key>NewGameInvalidName</Key>
+			<Value>Dieser Name ist ungültig. Bitte wähle einen anderen Namen.</Value>
+		</Word>
+		<Word>
+			<Key>NewGameFailed</Key>
+			<Value>Das neue Spiel konnte nicht gestartet werden.</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleTitle</Key>
+			<Value>Code-Konsole</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleDescription</Key>
+			<Value>Gib einen Geheimcode ein und drücke die Eingabetaste.</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleCode</Key>
+			<Value>Geheimcode</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleApply</Key>
+			<Value>Anwenden</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleCancel</Key>
+			<Value>Abbrechen</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCash</Key>
+			<Value>Bargeld: {0}</Value>
+		</Word>
+		<Word>
+			<Key>PersonalStock</Key>
+			<Value>Aktie</Value>
+		</Word>
+		<Word>
+			<Key>PersonalAmount</Key>
+			<Value>Stückzahl</Value>
+		</Word>
+		<Word>
+			<Key>PersonalAveragePrice</Key>
+			<Value>Ø Kaufpreis</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCurrentPrice</Key>
+			<Value>Kurs</Value>
+		</Word>
+		<Word>
+			<Key>PersonalValue</Key>
+			<Value>Aktueller Wert</Value>
+		</Word>
+		<Word>
+			<Key>PersonalProfit</Key>
+			<Value>Kursgewinn/-verlust</Value>
+		</Word>
+		<Word>
+			<Key>PersonalPurchases</Key>
+			<Value>Käufe</Value>
+		</Word>
+		<Word>
+			<Key>PersonalSales</Key>
+			<Value>Verkäufe</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCompanies</Key>
+			<Value>Briefkastenfirmen</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTaxes</Key>
+			<Value>Offene Steuern</Value>
+		</Word>
+		<Word>
+			<Key>PersonalDate</Key>
+			<Value>Datum</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTradePrice</Key>
+			<Value>Preis je Aktie</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTotal</Key>
+			<Value>Handelswert</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCompany</Key>
+			<Value>Firma</Value>
+		</Word>
+		<Word>
+			<Key>PersonalBalance</Key>
+			<Value>Guthaben</Value>
+		</Word>
+		<Word>
+			<Key>PersonalDueDate</Key>
+			<Value>Fällig am</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTaxAmount</Key>
+			<Value>Offener Betrag</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTaxStatus</Key>
+			<Value>Status</Value>
+		</Word>
+		<Word>
+			<Key>PersonalOverdue</Key>
+			<Value>Überfällig</Value>
+		</Word>
+		<Word>
+			<Key>PersonalBuy</Key>
+			<Value>Aktien kaufen</Value>
+		</Word>
+		<Word>
+			<Key>PersonalSell</Key>
+			<Value>Aktien verkaufen</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCreateCompany</Key>
+			<Value>Briefkastenfirma gründen</Value>
+		</Word>
+		<Word>
+			<Key>PersonalMoveFunds</Key>
+			<Value>Geld übertragen</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCapitalIncrease</Key>
+			<Value>Kapital erhöhen</Value>
+		</Word>
+		<Word>
+			<Key>PersonalPayTax</Key>
+			<Value>Steuer bezahlen</Value>
+		</Word>
+		<Word>
+			<Key>DialogOK</Key>
+			<Value>OK</Value>
+		</Word>
+		<Word>
+			<Key>DialogCancel</Key>
+			<Value>Abbrechen</Value>
+		</Word>
+		<Word>
+			<Key>DialogMaximum</Key>
+			<Value>Maximum</Value>
+		</Word>
+		<Word>
+			<Key>DialogAll</Key>
+			<Value>Alle</Value>
+		</Word>
+		<Word>
+			<Key>DialogStock</Key>
+			<Value>Aktie</Value>
+		</Word>
+		<Word>
+			<Key>DialogPrice</Key>
+			<Value>Kurs je Aktie</Value>
+		</Word>
+		<Word>
+			<Key>DialogShares</Key>
+			<Value>Stückzahl</Value>
+		</Word>
+		<Word>
+			<Key>DialogFee</Key>
+			<Value>Gebühr</Value>
+		</Word>
+		<Word>
+			<Key>DialogBuyTitle</Key>
+			<Value>Aktien kaufen</Value>
+		</Word>
+		<Word>
+			<Key>DialogSellTitle</Key>
+			<Value>Aktien verkaufen</Value>
+		</Word>
+		<Word>
+			<Key>DialogTotal</Key>
+			<Value>Gesamtkosten</Value>
+		</Word>
+		<Word>
+			<Key>DialogCashAfter</Key>
+			<Value>Bargeld danach</Value>
+		</Word>
+		<Word>
+			<Key>DialogProceeds</Key>
+			<Value>Nettoerlös</Value>
+		</Word>
+		<Word>
+			<Key>DialogEstimatedTax</Key>
+			<Value>Geschätzte Gewinnsteuer</Value>
+		</Word>
+		<Word>
+			<Key>DialogCapitalTitle</Key>
+			<Value>Kapitalerhöhung</Value>
+		</Word>
+		<Word>
+			<Key>DialogNewShares</Key>
+			<Value>Neue Aktien</Value>
+		</Word>
+		<Word>
+			<Key>DialogMaximumShares</Key>
+			<Value>Höchstzahl neuer Aktien</Value>
+		</Word>
+		<Word>
+			<Key>DialogDilutedPrice</Key>
+			<Value>Neuer Kurs</Value>
+		</Word>
+		<Word>
+			<Key>DialogStakeAfter</Key>
+			<Value>Anteil danach</Value>
+		</Word>
+		<Word>
+			<Key>DialogDilution</Key>
+			<Value>Die neuen Aktien kommen auf den Markt. Dadurch sinken der Kurs je Aktie und dein prozentualer Anteil.</Value>
+		</Word>
+		<Word>
+			<Key>DialogCreateTitle</Key>
+			<Value>Briefkastenfirma gründen</Value>
+		</Word>
+		<Word>
+			<Key>DialogCompanyName</Key>
+			<Value>Firmenname</Value>
+		</Word>
+		<Word>
+			<Key>DialogCompanyRules</Key>
+			<Value>Das Guthaben bringt täglich {0} Zinsen. Bei einer Prüfung (Tagesrisiko {1}) gehen {2} des Guthabens verloren.</Value>
+		</Word>
+		<Word>
+			<Key>DialogTransferTitle</Key>
+			<Value>Geld übertragen</Value>
+		</Word>
+		<Word>
+			<Key>DialogCompany</Key>
+			<Value>Firma</Value>
+		</Word>
+		<Word>
+			<Key>DialogDirection</Key>
+			<Value>Richtung</Value>
+		</Word>
+		<Word>
+			<Key>DialogDeposit</Key>
+			<Value>Vom Bargeld zur Firma</Value>
+		</Word>
+		<Word>
+			<Key>DialogWithdraw</Key>
+			<Value>Von der Firma zum Bargeld</Value>
+		</Word>
+		<Word>
+			<Key>DialogTransferAmount</Key>
+			<Value>Betrag in Euro</Value>
+		</Word>
+		<Word>
+			<Key>DialogAvailable</Key>
+			<Value>Verfügbar</Value>
+		</Word>
+		<Word>
+			<Key>DialogCashAfterCompany</Key>
+			<Value>Bargeld nach Gründung</Value>
+		</Word>
+		<Word>
+			<Key>DialogRemaining</Key>
+			<Value>Verfügbar danach</Value>
+		</Word>
+	</Words>
+</Language>

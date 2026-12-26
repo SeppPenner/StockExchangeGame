@@ -37,13 +37,12 @@ namespace StockExchangeGame.Database.Generic
         {
             int result;
             var sql = this.GetCreateTableSQL();
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "StockHistory", result));
-            this._connection.Close();
             return result;
         }
 
@@ -51,7 +50,7 @@ namespace StockExchangeGame.Database.Generic
         {
             var list = new List<StockHistory>();
             var sql = "SELECT * FROM StockHistory";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 using (var reader = command.ExecuteReader())
@@ -64,7 +63,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "StockHistory", string.Join("; ", list)));
-            this._connection.Close();
             return list;
         }
 
@@ -72,7 +70,7 @@ namespace StockExchangeGame.Database.Generic
         {
             StockHistory stockHistory = null;
             var sql = "SELECT * FROM StockHistory WHERE Id = @Id";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 this.PrepareCommandSelect(command, id);
@@ -83,7 +81,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "StockHistory", stockHistory));
-            this._connection.Close();
             return stockHistory;
         }
 
@@ -144,42 +141,39 @@ namespace StockExchangeGame.Database.Generic
         public int Insert(StockHistory entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareCommandInsert(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "StockHistory", entity, result));
-            this._connection.Close();
             return result;
         }
 
         public int Update(StockHistory entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareCommandUpdate(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "StockHistory", entity, result));
-            this._connection.Close();
             return result;
         }
 
         public int Delete(StockHistory entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareDeleteCommand(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "StockHistory", entity, result));
-            this._connection.Close();
             return result;
         }
 
@@ -192,7 +186,7 @@ namespace StockExchangeGame.Database.Generic
         {
             var count = 0;
             const string sql = "SELECT COUNT(Id) FROM StockHistory";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 using (var reader = command.ExecuteReader())
@@ -203,7 +197,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "StockHistory", null, count));
-            this._connection.Close();
             return count;
         }
 
@@ -223,7 +216,8 @@ namespace StockExchangeGame.Database.Generic
                    "PricePerStock DOUBLE NOT NULL," +
                    "Deleted BOOLEAN NOT NULL," +
                    "StockId INTEGER NOT NULL," +
-                   "ModifiedAt TEXT NOT NULL)";
+                   "ModifiedAt TEXT NOT NULL," +
+                   "NewsJump DOUBLE NOT NULL DEFAULT 0)";
         }
 
         private void PrepareCommandSelect(SQLiteCommand command, long id)
@@ -242,7 +236,8 @@ namespace StockExchangeGame.Database.Generic
                 PricePerStock = Convert.ToDouble(reader["PricePerStock"].ToString()),
                 Deleted = Convert.ToBoolean(reader["Deleted"].ToString()),
                 StockId = Convert.ToInt64(reader["StockId"].ToString()),
-                ModifiedAt = Convert.ToDateTime(reader["ModifiedAt"].ToString())
+                ModifiedAt = Convert.ToDateTime(reader["ModifiedAt"].ToString()),
+                NewsJump = reader.GetDouble(reader.GetOrdinal("NewsJump"))
             };
         }
 
@@ -250,8 +245,8 @@ namespace StockExchangeGame.Database.Generic
         {
             command.CommandText =
                 "INSERT INTO StockHistory (Id, PriceDate, CreatedAt, PricePerStock, Deleted, StockId, " +
-                "ModifiedAt) VALUES (@Id, @PriceDate, @CreatedAt, @PricePerStock, @Deleted, " +
-                "@StockId, @ModifiedAt)";
+                "ModifiedAt, NewsJump) VALUES (@Id, @PriceDate, @CreatedAt, @PricePerStock, @Deleted, " +
+                "@StockId, @ModifiedAt, @NewsJump)";
             command.Prepare();
             this.AddParametersUpdateInsert(command, stockHistory);
         }
@@ -262,6 +257,7 @@ namespace StockExchangeGame.Database.Generic
             command.Parameters.AddWithValue("@PriceDate", stockHistory.PriceDate.ToString("yyyy-MM-dd HH:mm:ss.fff"));
             command.Parameters.AddWithValue("@CreatedAt", stockHistory.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss.fff"));
             command.Parameters.AddWithValue("@PricePerStock", stockHistory.PricePerStock);
+            command.Parameters.AddWithValue("@NewsJump", stockHistory.NewsJump);
             command.Parameters.AddWithValue("@Deleted", stockHistory.Deleted);
             command.Parameters.AddWithValue("@StockId", stockHistory.StockId);
             command.Parameters.AddWithValue("@ModifiedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"));
@@ -271,7 +267,7 @@ namespace StockExchangeGame.Database.Generic
         {
             command.CommandText =
                 "UPDATE StockHistory SET PriceDate = @PriceDate, CreatedAt = @CreatedAt, PricePerStock = @PricePerStock," +
-                " Deleted = @Deleted, StockId = @StockId, ModifiedAt = @ModifiedAt WHERE Id = @Id";
+                " Deleted = @Deleted, StockId = @StockId, ModifiedAt = @ModifiedAt, NewsJump = @NewsJump WHERE Id = @Id";
             command.Prepare();
             this.AddParametersUpdateInsert(command, stockHistory);
         }
@@ -292,13 +288,12 @@ namespace StockExchangeGame.Database.Generic
         public void Truncate()
         {
             const string sql = "DELETE FROM StockHistory";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "StockHistory"));
-            this._connection.Close();
         }
     }
 }

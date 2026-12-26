@@ -37,13 +37,12 @@ namespace StockExchangeGame.Database.Generic
         {
             int result;
             var sql = this.GetCreateTableSQL();
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("TableCreated"), "Merchant", result));
-            this._connection.Close();
             return result;
         }
 
@@ -51,7 +50,7 @@ namespace StockExchangeGame.Database.Generic
         {
             var list = new List<Merchant>();
             var sql = "SELECT * FROM Merchant";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 using (var reader = command.ExecuteReader())
@@ -64,7 +63,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGet"), "Merchant", string.Join("; ", list)));
-            this._connection.Close();
             return list;
         }
 
@@ -72,7 +70,7 @@ namespace StockExchangeGame.Database.Generic
         {
             Merchant merchant = null;
             var sql = "SELECT * FROM Merchant WHERE Id = @Id";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 this.PrepareCommandSelect(command, id);
@@ -83,7 +81,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedGetSingle"), "Merchant", merchant));
-            this._connection.Close();
             return merchant;
         }
 
@@ -142,42 +139,39 @@ namespace StockExchangeGame.Database.Generic
         public int Insert(Merchant entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareCommandInsert(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedInsert"), "Merchant", entity, result));
-            this._connection.Close();
             return result;
         }
 
         public int Update(Merchant entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareCommandUpdate(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedUpdate"), "Merchant", entity, result));
-            this._connection.Close();
             return result;
         }
 
         public int Delete(Merchant entity)
         {
             int result;
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(this._connection))
             {
                 this.PrepareDeleteCommand(command, entity);
                 result = command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedDelete"), "Merchant", entity, result));
-            this._connection.Close();
             return result;
         }
 
@@ -190,7 +184,7 @@ namespace StockExchangeGame.Database.Generic
         {
             var count = 0;
             const string sql = "SELECT COUNT(Id) FROM Merchant";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 using (var reader = command.ExecuteReader())
@@ -201,7 +195,6 @@ namespace StockExchangeGame.Database.Generic
                 }
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedCount"), "Merchant", null, count));
-            this._connection.Close();
             return count;
         }
 
@@ -237,7 +230,8 @@ namespace StockExchangeGame.Database.Generic
                 Name = reader["Name"].ToString(),
                 CreatedAt = Convert.ToDateTime(reader["CreatedAt"].ToString()),
                 Deleted = Convert.ToBoolean(reader["Deleted"].ToString()),
-                ModifiedAt = Convert.ToDateTime(reader["ModifiedAt"].ToString())
+                ModifiedAt = Convert.ToDateTime(reader["ModifiedAt"].ToString()),
+                LiquidFundsInEuro = Convert.ToDouble(reader["LiquidFundsInEuro"].ToString())
             };
         }
 
@@ -285,13 +279,12 @@ namespace StockExchangeGame.Database.Generic
         public void Truncate()
         {
             const string sql = "DELETE FROM Merchant";
-            this._connection.Open();
+            using var connectionScope = new ConnectionScope(this._connection);
             using (var command = new SQLiteCommand(sql, this._connection))
             {
                 command.ExecuteNonQuery();
             }
             this._log.Information(string.Format(this._currentLanguage.GetWord("ExecutedTruncate"), "Merchant"));
-            this._connection.Close();
         }
     }
 }

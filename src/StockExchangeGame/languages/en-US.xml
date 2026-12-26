@@ -1,0 +1,723 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Language xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <Identifier>en-US</Identifier> <!--According to https://msdn.microsoft.com/de-de/library/ee825488(v=cs.20).aspx-->
+	<Name>English (US)</Name>
+	<Words>
+		<Word>
+			<Key>SelectLanguage</Key>
+			<Value>Please select a language</Value>
+		</Word>
+		<Word>
+			<Key>ErrorInDatabaseInit</Key>
+			<Value>An error occured in the database initialization. Please see the log for more details.</Value>
+		</Word>
+		<Word>
+			<Key>CurrentViewCannotBeClosed</Key>
+			<Value>The current view cannot be closed.</Value>
+		</Word>
+		<Word>
+			<Key>TableCreated</Key>
+			<Value>The table creation for table "{0}" ended with result: "{1}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGet</Key>
+			<Value>Get() was executed for type "{0}" for the list of elements: "{1}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGetSingle</Key>
+			<Value>Get() was executed for type "{0}" for the element: "{1}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedInsert</Key>
+			<Value>Insert() wwas executed for type "{0}" for the element: "{1}". Result: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedUpdate</Key>
+			<Value>Update() was executed for type "{0}" for the element: "{1}". Result: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedDelete</Key>
+			<Value>Delete() was executed for type "{0}" for the element: "{1}". Result: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedCountSimple</Key>
+			<Value>Count() was executed for type "{0}". Result: "{1}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedCount</Key>
+			<Value>Count() was executed for type "{0}" with the predicate "{1}". Result: "{2}".</Value>
+		</Word>
+		<Word>
+			<Key>LanguageSet</Key>
+			<Value>The language for type "{0}" was set to "{1}".</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGetPredicateOrderBy</Key>
+			<Value>Get() was executed for type "{0}" with the predicate "{1}" and the orderBy clause "{2}". Result: {3}.</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedGetSinglePredicate</Key>
+			<Value>Get() was executed for type "{0}" with the predicate "{1}". Result: "{2}"</Value>
+		</Word>
+		<Word>
+			<Key>ExecutedTruncate</Key>
+			<Value>Truncate() was executed for type "{0}".</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood1</Key>
+			<Value>{0} reports strong quarterly results. Shares jump {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood2</Key>
+			<Value>{0} wins a major contract. Shares jump {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood3</Key>
+			<Value>{0} raises its earnings forecast. Shares jump {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood4</Key>
+			<Value>A new product from {0} outsells expectations. Shares jump {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood5</Key>
+			<Value>{0} enters a new market. Shares jump {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyGood6</Key>
+			<Value>{0} cuts operating costs. Shares jump {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad1</Key>
+			<Value>{0} misses its earnings target. Shares drop {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad2</Key>
+			<Value>{0} loses a major customer. Shares drop {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad3</Key>
+			<Value>{0} cuts its earnings forecast. Shares drop {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad4</Key>
+			<Value>{0} recalls a product. Shares drop {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad5</Key>
+			<Value>Supply shortages slow production at {0}. Shares drop {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsCompanyBad6</Key>
+			<Value>{0} delays a major product launch. Shares drop {1}%.</Value>
+		</Word>
+		<Word>
+			<Key>NewsMarketCrash</Key>
+			<Value>A market crash sends share prices tumbling worldwide.</Value>
+		</Word>
+		<Word>
+			<Key>NewsMarketBoom</Key>
+			<Value>A market boom sends share prices rising worldwide.</Value>
+		</Word>
+		<Word>
+			<Key>NewsAudit</Key>
+			<Value>An audit reduced the balance of your shell company, {0}.</Value>
+		</Word>
+		<Word>
+			<Key>NewsTaxCollected</Key>
+			<Value>The tax office collected overdue taxes from your cash.</Value>
+		</Word>
+		<Word>
+			<Key>NewsTaxDueSoon</Key>
+			<Value>A tax bill is due in three days.</Value>
+		</Word>
+		<Word>
+			<Key>GameSaveFailed</Key>
+			<Value>The action could not be saved. Please try again.</Value>
+		</Word>
+		<Word>
+			<Key>ResultSuccess</Key>
+			<Value>The action was completed.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInvalidAmount</Key>
+			<Value>Enter a valid number of shares.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInvalidSum</Key>
+			<Value>Enter a valid amount greater than zero.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInvalidName</Key>
+			<Value>Choose a valid name that is still available.</Value>
+		</Word>
+		<Word>
+			<Key>ResultInsufficientFunds</Key>
+			<Value>You do not have enough cash.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotEnoughSharesAvailable</Key>
+			<Value>That many shares are unavailable on the market.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotEnoughSharesOwned</Key>
+			<Value>You do not own enough shares.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotEnoughCompanyFunds</Key>
+			<Value>The company does not have enough funds.</Value>
+		</Word>
+		<Word>
+			<Key>ResultStakeTooSmall</Key>
+			<Value>Your stake is too small to increase the capital.</Value>
+		</Word>
+		<Word>
+			<Key>ResultNotFound</Key>
+			<Value>The selected entry is unavailable.</Value>
+		</Word>
+		<Word>
+			<Key>ResultGameOver</Key>
+			<Value>The game is over. You can start a new game.</Value>
+		</Word>
+		<Word>
+			<Key>CheatNone</Key>
+			<Value>That cheat code was not recognized.</Value>
+		</Word>
+		<Word>
+			<Key>CheatMoney</Key>
+			<Value>You received {0} tax-free.</Value>
+		</Word>
+		<Word>
+			<Key>CheatTaxesCleared</Key>
+			<Value>Your outstanding taxes were cleared.</Value>
+		</Word>
+		<Word>
+			<Key>CheatBullMarket</Key>
+			<Value>All share prices rose by 20%.</Value>
+		</Word>
+		<Word>
+			<Key>CheatBearMarket</Key>
+			<Value>All share prices fell by 20%.</Value>
+		</Word>
+		<Word>
+			<Key>MainTitle</Key>
+			<Value>Stock Exchange Game</Value>
+		</Word>
+		<Word>
+			<Key>MainSaveInUse</Key>
+			<Value>This save is already open in another game window.</Value>
+		</Word>
+		<Word>
+			<Key>MainStartupError</Key>
+			<Value>The game could not start.</Value>
+		</Word>
+		<Word>
+			<Key>MainPlayer</Key>
+			<Value>Player</Value>
+		</Word>
+		<Word>
+			<Key>MainDate</Key>
+			<Value>Game date</Value>
+		</Word>
+		<Word>
+			<Key>MainCash</Key>
+			<Value>Cash</Value>
+		</Word>
+		<Word>
+			<Key>MainPortfolio</Key>
+			<Value>Portfolio value</Value>
+		</Word>
+		<Word>
+			<Key>MainNetWorth</Key>
+			<Value>Net worth</Value>
+		</Word>
+		<Word>
+			<Key>MainGoal</Key>
+			<Value>Net worth target</Value>
+		</Word>
+		<Word>
+			<Key>MainGoalProgress</Key>
+			<Value>{0:P1} of {1}</Value>
+		</Word>
+		<Word>
+			<Key>MainCheater</Key>
+			<Value>Cheater</Value>
+		</Word>
+		<Word>
+			<Key>MainPlay</Key>
+			<Value>Play</Value>
+		</Word>
+		<Word>
+			<Key>MainPause</Key>
+			<Value>Pause</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeed</Key>
+			<Value>Speed</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeedNormal</Key>
+			<Value>1×</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeedDouble</Key>
+			<Value>2×</Value>
+		</Word>
+		<Word>
+			<Key>MainSpeedFast</Key>
+			<Value>5×</Value>
+		</Word>
+		<Word>
+			<Key>MainNextDay</Key>
+			<Value>Next day</Value>
+		</Word>
+		<Word>
+			<Key>MainNewGame</Key>
+			<Value>New game</Value>
+		</Word>
+		<Word>
+			<Key>MainMarket</Key>
+			<Value>Market</Value>
+		</Word>
+		<Word>
+			<Key>MainPersonal</Key>
+			<Value>Portfolio</Value>
+		</Word>
+		<Word>
+			<Key>MainRanking</Key>
+			<Value>Ranking</Value>
+		</Word>
+		<Word>
+			<Key>MainNews</Key>
+			<Value>News</Value>
+		</Word>
+		<Word>
+			<Key>MainLanguage</Key>
+			<Value>Language</Value>
+		</Word>
+		<Word>
+			<Key>MainHelp</Key>
+			<Value>Help</Value>
+		</Word>
+		<Word>
+			<Key>MainLatestNews</Key>
+			<Value>Latest: {0}</Value>
+		</Word>
+		<Word>
+			<Key>MainNoNews</Key>
+			<Value>No news yet.</Value>
+		</Word>
+		<Word>
+			<Key>MainClose</Key>
+			<Value>Close</Value>
+		</Word>
+		<Word>
+			<Key>MainHelpTitle</Key>
+			<Value>How to play</Value>
+		</Word>
+		<Word>
+			<Key>MainHelpText</Key>
+			<Value>Buy and sell shares to reach the net worth target shown above. Use Market to check prices and place orders. In Portfolio, you can review your holdings and unpaid taxes. Run the clock or advance one day at a time. Company news usually keeps moving the price for a few days, so react quickly. Profits are taxed at 25%, pay in time or it gets more expensive. There are also secret codes.</Value>
+		</Word>
+		<Word>
+			<Key>MainGoalTitle</Key>
+			<Value>Target reached</Value>
+		</Word>
+		<Word>
+			<Key>MainGoalMessage</Key>
+			<Value>You reached the net worth target. You can continue playing or start a new game.</Value>
+		</Word>
+		<Word>
+			<Key>MainBankruptTitle</Key>
+			<Value>Bankruptcy</Value>
+		</Word>
+		<Word>
+			<Key>MainBankruptMessage</Key>
+			<Value>Your game is over. Would you like to start a new game?</Value>
+		</Word>
+		<Word>
+			<Key>MarketAllMarkets</Key>
+			<Value>All markets</Value>
+		</Word>
+		<Word>
+			<Key>MarketSearch</Key>
+			<Value>Search companies</Value>
+		</Word>
+		<Word>
+			<Key>MarketStockName</Key>
+			<Value>Company</Value>
+		</Word>
+		<Word>
+			<Key>MarketExchange</Key>
+			<Value>Market</Value>
+		</Word>
+		<Word>
+			<Key>MarketPrice</Key>
+			<Value>Price</Value>
+		</Word>
+		<Word>
+			<Key>MarketChange</Key>
+			<Value>Chg. %</Value>
+		</Word>
+		<Word>
+			<Key>MarketAvailable</Key>
+			<Value>Available</Value>
+		</Word>
+		<Word>
+			<Key>MarketOwned</Key>
+			<Value>Owned</Value>
+		</Word>
+		<Word>
+			<Key>MarketTotalShares</Key>
+			<Value>Total shares</Value>
+		</Word>
+		<Word>
+			<Key>MarketPriceHistory</Key>
+			<Value>Price history</Value>
+		</Word>
+		<Word>
+			<Key>MarketHistoryRange</Key>
+			<Value>Price history range</Value>
+		</Word>
+		<Word>
+			<Key>MarketHistoryDays</Key>
+			<Value>{0} days</Value>
+		</Word>
+		<Word>
+			<Key>MarketBuy</Key>
+			<Value>Buy</Value>
+		</Word>
+		<Word>
+			<Key>MarketSell</Key>
+			<Value>Sell</Value>
+		</Word>
+		<Word>
+			<Key>MarketNoQuotes</Key>
+			<Value>No matching stocks.</Value>
+		</Word>
+		<Word>
+			<Key>MarketNoSelection</Key>
+			<Value>No stock selected</Value>
+		</Word>
+		<Word>
+			<Key>MarketNoHistory</Key>
+			<Value>No price history available.</Value>
+		</Word>
+		<Word>
+			<Key>RankingTitle</Key>
+			<Value>Ranking</Value>
+		</Word>
+		<Word>
+			<Key>RankingRank</Key>
+			<Value>Rank</Value>
+		</Word>
+		<Word>
+			<Key>RankingTrader</Key>
+			<Value>Trader</Value>
+		</Word>
+		<Word>
+			<Key>RankingNetWorth</Key>
+			<Value>Net worth</Value>
+		</Word>
+		<Word>
+			<Key>RankingPlayer</Key>
+			<Value>{0} (you)</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewTitle</Key>
+			<Value>News</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewDate</Key>
+			<Value>Date</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewHeadline</Key>
+			<Value>Headline</Value>
+		</Word>
+		<Word>
+			<Key>NewsViewEmpty</Key>
+			<Value>There is no news for this game yet.</Value>
+		</Word>
+		<Word>
+			<Key>NewGameTitle</Key>
+			<Value>New game</Value>
+		</Word>
+		<Word>
+			<Key>NewGameDescription</Key>
+			<Value>A new game replaces your current game. Enter your name to start over.</Value>
+		</Word>
+		<Word>
+			<Key>NewGamePlayerName</Key>
+			<Value>Your name</Value>
+		</Word>
+		<Word>
+			<Key>NewGameStart</Key>
+			<Value>Start game</Value>
+		</Word>
+		<Word>
+			<Key>NewGameCancel</Key>
+			<Value>Cancel</Value>
+		</Word>
+		<Word>
+			<Key>NewGameInvalidName</Key>
+			<Value>That name is invalid. Please choose another one.</Value>
+		</Word>
+		<Word>
+			<Key>NewGameFailed</Key>
+			<Value>The new game could not start.</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleTitle</Key>
+			<Value>Code console</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleDescription</Key>
+			<Value>Enter a secret code and press Enter.</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleCode</Key>
+			<Value>Secret code</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleApply</Key>
+			<Value>Apply</Value>
+		</Word>
+		<Word>
+			<Key>CheatConsoleCancel</Key>
+			<Value>Cancel</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCash</Key>
+			<Value>Cash: {0}</Value>
+		</Word>
+		<Word>
+			<Key>PersonalStock</Key>
+			<Value>Stock</Value>
+		</Word>
+		<Word>
+			<Key>PersonalAmount</Key>
+			<Value>Shares</Value>
+		</Word>
+		<Word>
+			<Key>PersonalAveragePrice</Key>
+			<Value>Avg. cost</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCurrentPrice</Key>
+			<Value>Price</Value>
+		</Word>
+		<Word>
+			<Key>PersonalValue</Key>
+			<Value>Market value</Value>
+		</Word>
+		<Word>
+			<Key>PersonalProfit</Key>
+			<Value>Unrealized gain/loss</Value>
+		</Word>
+		<Word>
+			<Key>PersonalPurchases</Key>
+			<Value>Purchases</Value>
+		</Word>
+		<Word>
+			<Key>PersonalSales</Key>
+			<Value>Sales</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCompanies</Key>
+			<Value>Shell companies</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTaxes</Key>
+			<Value>Open taxes</Value>
+		</Word>
+		<Word>
+			<Key>PersonalDate</Key>
+			<Value>Date</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTradePrice</Key>
+			<Value>Price per share</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTotal</Key>
+			<Value>Trade value</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCompany</Key>
+			<Value>Company</Value>
+		</Word>
+		<Word>
+			<Key>PersonalBalance</Key>
+			<Value>Balance</Value>
+		</Word>
+		<Word>
+			<Key>PersonalDueDate</Key>
+			<Value>Due date</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTaxAmount</Key>
+			<Value>Amount due</Value>
+		</Word>
+		<Word>
+			<Key>PersonalTaxStatus</Key>
+			<Value>Status</Value>
+		</Word>
+		<Word>
+			<Key>PersonalOverdue</Key>
+			<Value>Overdue</Value>
+		</Word>
+		<Word>
+			<Key>PersonalBuy</Key>
+			<Value>Buy shares</Value>
+		</Word>
+		<Word>
+			<Key>PersonalSell</Key>
+			<Value>Sell shares</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCreateCompany</Key>
+			<Value>Create shell company</Value>
+		</Word>
+		<Word>
+			<Key>PersonalMoveFunds</Key>
+			<Value>Transfer funds</Value>
+		</Word>
+		<Word>
+			<Key>PersonalCapitalIncrease</Key>
+			<Value>Increase capital</Value>
+		</Word>
+		<Word>
+			<Key>PersonalPayTax</Key>
+			<Value>Pay tax</Value>
+		</Word>
+		<Word>
+			<Key>DialogOK</Key>
+			<Value>OK</Value>
+		</Word>
+		<Word>
+			<Key>DialogCancel</Key>
+			<Value>Cancel</Value>
+		</Word>
+		<Word>
+			<Key>DialogMaximum</Key>
+			<Value>Maximum</Value>
+		</Word>
+		<Word>
+			<Key>DialogAll</Key>
+			<Value>All</Value>
+		</Word>
+		<Word>
+			<Key>DialogStock</Key>
+			<Value>Stock</Value>
+		</Word>
+		<Word>
+			<Key>DialogPrice</Key>
+			<Value>Price per share</Value>
+		</Word>
+		<Word>
+			<Key>DialogShares</Key>
+			<Value>Shares</Value>
+		</Word>
+		<Word>
+			<Key>DialogFee</Key>
+			<Value>Fee</Value>
+		</Word>
+		<Word>
+			<Key>DialogBuyTitle</Key>
+			<Value>Buy shares</Value>
+		</Word>
+		<Word>
+			<Key>DialogSellTitle</Key>
+			<Value>Sell shares</Value>
+		</Word>
+		<Word>
+			<Key>DialogTotal</Key>
+			<Value>Total cost</Value>
+		</Word>
+		<Word>
+			<Key>DialogCashAfter</Key>
+			<Value>Cash after purchase</Value>
+		</Word>
+		<Word>
+			<Key>DialogProceeds</Key>
+			<Value>Net proceeds</Value>
+		</Word>
+		<Word>
+			<Key>DialogEstimatedTax</Key>
+			<Value>Estimated tax on profit</Value>
+		</Word>
+		<Word>
+			<Key>DialogCapitalTitle</Key>
+			<Value>Capital increase</Value>
+		</Word>
+		<Word>
+			<Key>DialogNewShares</Key>
+			<Value>New shares</Value>
+		</Word>
+		<Word>
+			<Key>DialogMaximumShares</Key>
+			<Value>Maximum new shares</Value>
+		</Word>
+		<Word>
+			<Key>DialogDilutedPrice</Key>
+			<Value>New share price</Value>
+		</Word>
+		<Word>
+			<Key>DialogStakeAfter</Key>
+			<Value>Stake after issue</Value>
+		</Word>
+		<Word>
+			<Key>DialogDilution</Key>
+			<Value>The new shares go on the market. This lowers the share price and reduces your percentage stake.</Value>
+		</Word>
+		<Word>
+			<Key>DialogCreateTitle</Key>
+			<Value>Create shell company</Value>
+		</Word>
+		<Word>
+			<Key>DialogCompanyName</Key>
+			<Value>Company name</Value>
+		</Word>
+		<Word>
+			<Key>DialogCompanyRules</Key>
+			<Value>The balance earns {0} interest per day. An audit (daily chance {1}) costs {2} of the balance.</Value>
+		</Word>
+		<Word>
+			<Key>DialogTransferTitle</Key>
+			<Value>Transfer funds</Value>
+		</Word>
+		<Word>
+			<Key>DialogCompany</Key>
+			<Value>Company</Value>
+		</Word>
+		<Word>
+			<Key>DialogDirection</Key>
+			<Value>Direction</Value>
+		</Word>
+		<Word>
+			<Key>DialogDeposit</Key>
+			<Value>From cash to company</Value>
+		</Word>
+		<Word>
+			<Key>DialogWithdraw</Key>
+			<Value>From company to cash</Value>
+		</Word>
+		<Word>
+			<Key>DialogTransferAmount</Key>
+			<Value>Amount in euros</Value>
+		</Word>
+		<Word>
+			<Key>DialogAvailable</Key>
+			<Value>Available</Value>
+		</Word>
+		<Word>
+			<Key>DialogCashAfterCompany</Key>
+			<Value>Cash after setup</Value>
+		</Word>
+		<Word>
+			<Key>DialogRemaining</Key>
+			<Value>Available after transfer</Value>
+		</Word>
+	</Words>
+</Language>

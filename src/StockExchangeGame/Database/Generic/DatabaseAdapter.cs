@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data.SQLite;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Reflection;
 using Languages.Interfaces;
 using StockExchangeGame.Database.Models;
 
@@ -29,11 +29,21 @@ namespace StockExchangeGame.Database.Generic
         private IEntityController<Surnames> _surnamesController;
         private IEntityController<Taxes> _taxesController;
 
+        private readonly string _databasePath;
+        private bool _transactionRunning;
+
         public DatabaseAdapter(ILanguage language)
+            : this(language, DefaultDatabasePath)
         {
+        }
+
+        public DatabaseAdapter(ILanguage language, string databasePath)
+        {
+            this._databasePath = databasePath;
             this.InitializeControllers(this.GetConnectionString());
             this.SetCurrentLanguage(language);
             this.CreateDatabaseFileIfNotExists();
+            this.UpgradeSchema();
         }
 
         public void SetCurrentLanguage(ILanguage language)
@@ -49,15 +59,27 @@ namespace StockExchangeGame.Database.Generic
 
         public string GetConnectionString()
         {
-            return @"Data Source=" + this.GetDatabasePath() + "; " +
-                   @"Version=3; FailIfMissing=True; Foreign Keys=True;";
+            return new SQLiteConnectionStringBuilder
+            {
+                DataSource = this.GetDatabasePath(),
+                Version = 3,
+                FailIfMissing = true,
+                ForeignKeys = true
+            }.ConnectionString;
         }
 
         public string GetDatabasePath()
         {
-            var location = Assembly.GetExecutingAssembly().Location;
-            return Path.Combine(Directory.GetParent(location).FullName, SqlDbFileName);
+            return this._databasePath;
         }
+
+        /// <summary>Gets the save location used by the game executable.</summary>
+        internal static string DefaultDatabasePath => Path.Combine(AppContext.BaseDirectory, SqlDbFileName);
+
+        /// <summary>Keeps another game process from opening the same save with stale in-memory balances.</summary>
+        internal static FileStream LockGameSave(string databasePath) =>
+            new(databasePath + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None,
+                bufferSize: 1, FileOptions.DeleteOnClose);
 
         public void CreateBoughtTable()
         {
@@ -275,8 +297,59 @@ namespace StockExchangeGame.Database.Generic
 
         private void CreateDatabaseAndTables(string databasePath)
         {
-            File.Create(databasePath);
+            // The handle has to be closed, otherwise SQLite cannot open the new file.
+            File.Create(databasePath).Dispose();
             this.CreateAllTables();
+        }
+
+        /// <summary>Upgrades the old market relationship and adds persisted news jumps to existing saves.</summary>
+        private void UpgradeSchema()
+        {
+            this.ExecuteInTransaction(() =>
+            {
+                if (!this.HasColumn("Stock", "StockMarketId"))
+                {
+                    this.ExecuteSchemaCommand("ALTER TABLE Stock ADD COLUMN StockMarketId INTEGER NOT NULL DEFAULT 0");
+                    if (this.HasColumn("StockMarket", "StockId"))
+                    {
+                        this.ExecuteSchemaCommand("UPDATE Stock SET StockMarketId = COALESCE(" +
+                            "(SELECT MIN(Id) FROM StockMarket WHERE StockMarket.StockId = Stock.Id), 0)");
+                    }
+                }
+
+                if (this.HasColumn("StockMarket", "StockId"))
+                {
+                    this.ExecuteSchemaCommand("ALTER TABLE StockMarket DROP COLUMN StockId");
+                }
+
+                if (!this.HasColumn("StockHistory", "NewsJump"))
+                {
+                    this.ExecuteSchemaCommand("ALTER TABLE StockHistory ADD COLUMN NewsJump DOUBLE NOT NULL DEFAULT 0");
+                }
+            });
+        }
+
+        /// <summary>Checks for a column in one of the game tables during migration.</summary>
+        private bool HasColumn(string table, string column)
+        {
+            using var command = new SQLiteCommand($"PRAGMA table_info({table})", this._connection);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                if (reader.GetString(1) == column)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>Runs a schema migration statement in the current transaction.</summary>
+        private void ExecuteSchemaCommand(string sql)
+        {
+            using var command = new SQLiteCommand(sql, this._connection);
+            command.ExecuteNonQuery();
         }
 
         public ObservableCollection<T> Get<T, TValue>(Expression<Func<T, bool>> predicate = null,
@@ -575,6 +648,37 @@ namespace StockExchangeGame.Database.Generic
             }
             if (typeof(T) == typeof(Taxes))
                 this._taxesController.Truncate();
+        }
+
+        public void ExecuteInTransaction(Action action)
+        {
+            if (this._transactionRunning)
+            {
+                action();
+                return;
+            }
+
+            using var connectionScope = new ConnectionScope(this._connection);
+            using var transaction = this._connection.BeginTransaction();
+            this._transactionRunning = true;
+
+            try
+            {
+                action();
+                transaction.Commit();
+            }
+            finally
+            {
+                this._transactionRunning = false;
+            }
+        }
+
+        public int PurgeStockHistory(DateTime olderThan)
+        {
+            using var connectionScope = new ConnectionScope(this._connection);
+            using var command = new SQLiteCommand("DELETE FROM StockHistory WHERE PriceDate < @OlderThan", this._connection);
+            command.Parameters.AddWithValue("@OlderThan", olderThan.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture));
+            return command.ExecuteNonQuery();
         }
     }
 }

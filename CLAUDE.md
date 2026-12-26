@@ -2,17 +2,22 @@
 
 ## What this is
 
-StockExchangeGame is a Windows Forms game in .NET that simulates a stock market. `README.md` states
-the project is not actively developed anymore. It is an application, not a NuGet package.
+StockExchangeGame is a Windows Forms game in .NET that simulates a stock market. It is an
+application, not a NuGet package.
 
 One solution `src/StockExchangeGame.sln`:
 
 - `src/StockExchangeGame/StockExchangeGame.csproj`, `OutputType` `WinExe`, `UseWindowsForms`,
   `TargetFramework` `net11.0-windows`, `RuntimeIdentifiers` `win-x64`.
+- `Game/`: the UI independent game engine. `IGameEngine` is the only way the UI reads or changes the
+  game, `GameRules` holds all rule constants, `CheatCodes` the secret codes. The engine keeps the state
+  in memory and writes every action in one transaction.
+- `DummyData/`: the sample data a new game starts with.
 - `Database/`: a hand written generic data layer, `Generic/` controllers, `Models/` entities,
   `Attributes/` and `Extensions/`. It uses `EntityFramework`, `sqlite-net` and `System.Data.SQLite`.
 - `Views/` and `Dialogs/`: the Windows Forms UI. `Main.cs` is the main form, `Program.cs` the entry
   point.
+- `src/StockExchangeGame.Tests`: MSTest tests for engine, database, sample data and language files.
 - `languages/de-DE.xml` and `en-US.xml`: the UI strings, loaded through the
   `HaemmerElectronics.SeppPenner.Language` package and copied to the output directory.
 
@@ -25,7 +30,8 @@ dotnet build src/StockExchangeGame.sln -c Release
 - `TreatWarningsAsErrors` is on, `NuGetAudit` and `NuGetAuditMode=all` are on, `NU1803` is the one
   suppressed warning. Logging is on `Serilog`.
 - Versions come from `GitVersion.MsBuild` out of the git tags. Never edit a version by hand.
-- There are no tests. A behaviour change is verified by running the application.
+- `dotnet test src/StockExchangeGame.sln -c Release` runs the tests. A UI change is also verified by
+  running the application.
 
 ## Code conventions
 
