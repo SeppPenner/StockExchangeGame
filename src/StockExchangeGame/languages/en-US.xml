@@ -360,6 +360,10 @@
 			<Value>Chg. %</Value>
 		</Word>
 		<Word>
+			<Key>MarketCompanyValue</Key>
+			<Value>Company value</Value>
+		</Word>
+		<Word>
 			<Key>MarketAvailable</Key>
 			<Value>Available</Value>
 		</Word>

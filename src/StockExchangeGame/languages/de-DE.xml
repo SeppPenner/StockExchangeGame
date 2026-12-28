@@ -360,6 +360,10 @@
 			<Value>Änd. %</Value>
 		</Word>
 		<Word>
+			<Key>MarketCompanyValue</Key>
+			<Value>Firmenwert</Value>
+		</Word>
+		<Word>
 			<Key>MarketAvailable</Key>
 			<Value>Verfügbar</Value>
 		</Word>

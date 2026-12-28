@@ -40,6 +40,9 @@ public sealed record StockQuote(
 {
     /// <summary>Gets the change to the previous day in percent.</summary>
     public double ChangePercent => this.PreviousPrice > 0 ? (this.Price / this.PreviousPrice - 1) * 100 : 0;
+
+    /// <summary>Gets the total value of the company in euro, all shares at the current price.</summary>
+    public double CompanyValue => this.TotalShares * this.Price;
 }
 
 /// <summary>A price at a date.</summary>

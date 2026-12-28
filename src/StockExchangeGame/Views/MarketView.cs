@@ -29,7 +29,7 @@ public partial class MarketView : UserControl, IView
 
     /// <summary>The translation keys corresponding to the grid columns.</summary>
     private static readonly string[] ColumnKeys =
-        ["MarketStockName", "MarketExchange", "MarketPrice", "MarketChange", "MarketAvailable", "MarketOwned"];
+        ["MarketStockName", "MarketExchange", "MarketPrice", "MarketChange", "MarketCompanyValue", "MarketAvailable", "MarketOwned"];
 
     /// <summary>The game providing quotes and history.</summary>
     private readonly IGameEngine engine;
@@ -242,8 +242,9 @@ public partial class MarketView : UserControl, IView
             1 => this.culture.CompareInfo.Compare(left.MarketName, right.MarketName, CompareOptions.IgnoreCase),
             2 => left.Price.CompareTo(right.Price),
             3 => left.ChangePercent.CompareTo(right.ChangePercent),
-            4 => left.AvailableShares.CompareTo(right.AvailableShares),
-            5 => left.OwnedShares.CompareTo(right.OwnedShares),
+            4 => left.CompanyValue.CompareTo(right.CompanyValue),
+            5 => left.AvailableShares.CompareTo(right.AvailableShares),
+            6 => left.OwnedShares.CompareTo(right.OwnedShares),
             _ => this.culture.CompareInfo.Compare(left.Name, right.Name, CompareOptions.IgnoreCase)
         };
         return comparison == 0 ? left.StockId.CompareTo(right.StockId) : comparison;
@@ -282,8 +283,9 @@ public partial class MarketView : UserControl, IView
             1 => quote.MarketName,
             2 => UiTheme.Money(quote.Price, this.culture),
             3 => UiTheme.Change(quote.ChangePercent, this.culture),
-            4 => quote.AvailableShares.ToString("N0", this.culture),
-            5 => quote.OwnedShares.ToString("N0", this.culture),
+            4 => quote.CompanyValue.ToString("C0", this.culture),
+            5 => quote.AvailableShares.ToString("N0", this.culture),
+            6 => quote.OwnedShares.ToString("N0", this.culture),
             _ => null
         };
     }

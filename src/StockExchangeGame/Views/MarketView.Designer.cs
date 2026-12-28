@@ -26,8 +26,8 @@ public partial class MarketView
         this.BackColor = UiTheme.Background;
 
         var layout = UiTheme.Table("tableLayoutPanelMarket", 2);
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 64F));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 36F));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         layout.Controls.Add(this.CreateQuoteList(), 0, 0);
         layout.Controls.Add(this.CreateQuoteDetails(), 1, 0);
@@ -73,6 +73,7 @@ public partial class MarketView
             QuoteColumn("columnMarketName", 15F, 72),
             QuoteColumn("columnPrice", 13F, 74, true),
             QuoteColumn("columnChange", 14F, 80, true),
+            QuoteColumn("columnCompanyValue", 18F, 104, true),
             QuoteColumn("columnAvailable", 17F, 96, true),
             QuoteColumn("columnOwned", 14F, 81, true));
 

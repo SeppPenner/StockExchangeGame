@@ -11,6 +11,8 @@ namespace StockExchangeGame.Tests;
 
 using System;
 using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
@@ -81,6 +83,30 @@ public sealed class WinFormsTests
         }
 
         Assert.AreEqual(GameRules.StartCash + 10_000, engine.Cash);
+    }
+
+    /// <summary>Shows the value of all shares of a company and sorts by it.</summary>
+    [STATestMethod]
+    public void MarketShowsAndSortsByCompanyValue()
+    {
+        using var save = new GameEngineTestSave();
+        var engine = save.Open();
+        using var window = new Main(engine, CreateLanguages());
+        window.Show();
+        var grid = (DataGridView)window.Controls.Find("gridQuotes", true)[0];
+        var column = grid.Columns["columnCompanyValue"]!.Index;
+        var click = new DataGridViewCellMouseEventArgs(column, -1, 0, 0, new MouseEventArgs(MouseButtons.Left, 1, 0, 0, 0));
+        typeof(DataGridView).GetMethod("OnColumnHeaderMouseClick", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(grid, [click]);
+
+        var expected = engine.GetQuotes().OrderBy(quote => quote.TotalShares * quote.Price).ToArray();
+        Assert.AreEqual(expected.Length, grid.RowCount);
+        for (var row = 0; row < expected.Length; row++)
+        {
+            Assert.AreEqual(expected[row].Name, grid[0, row].Value);
+            var digits = string.Concat(((string)grid[column, row].Value!).Where(char.IsDigit));
+            Assert.AreEqual((expected[row].TotalShares * expected[row].Price).ToString("F0", CultureInfo.InvariantCulture), digits);
+        }
     }
 
     /// <summary>Disables the buy button when there is no affordable order for the selected quote.</summary>
