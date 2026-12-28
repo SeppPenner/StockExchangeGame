@@ -18,7 +18,10 @@ The simulated prices have nothing to do with real markets. If you want to test t
 ![Market view](docs/market.png)
 
 ## How to play
-Requires Windows and the .NET 11 SDK:
+Download `StockExchangeGame.exe` from the [latest release](https://github.com/SeppPenner/StockExchangeGame/releases/latest)
+and start it (Windows x64, no .NET installation needed). Put it in its own folder, the save is created next to it.
+
+To run it from source you need Windows and the .NET 11 SDK:
 
 ```powershell
 dotnet run --project src/StockExchangeGame -c Release
