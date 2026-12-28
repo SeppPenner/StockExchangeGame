@@ -74,7 +74,18 @@ namespace StockExchangeGame.Database.Generic
         }
 
         /// <summary>Gets the save location used by the game executable.</summary>
-        internal static string DefaultDatabasePath => Path.Combine(AppContext.BaseDirectory, SqlDbFileName);
+        internal static string DefaultDatabasePath =>
+            Path.Combine(GetSaveDirectory(Environment.ProcessPath, AppContext.BaseDirectory), SqlDbFileName);
+
+        /// <summary>Gets the folder of the game executable, the published single file has its base directory in the temp folder.</summary>
+        /// <param name="processPath">The path of the running process.</param>
+        /// <param name="baseDirectory">The folder used when the dotnet host runs the game.</param>
+        /// <returns>The folder for the game save.</returns>
+        internal static string GetSaveDirectory(string processPath, string baseDirectory) =>
+            string.IsNullOrEmpty(processPath)
+            || Path.GetFileNameWithoutExtension(processPath).Equals("dotnet", StringComparison.OrdinalIgnoreCase)
+                ? baseDirectory
+                : Path.GetDirectoryName(processPath);
 
         /// <summary>Keeps another game process from opening the same save with stale in-memory balances.</summary>
         internal static FileStream LockGameSave(string databasePath) =>

@@ -36,6 +36,34 @@ public sealed class DatabaseAdapterTests
         this.adapter = new DatabaseAdapter(languageManager.GetCurrentLanguage(), this.databasePath);
     }
 
+    /// <summary>Tests that the save stays next to the executable, even if a single file is extracted elsewhere.</summary>
+    /// <param name="processPath">The path of the running process.</param>
+    /// <param name="expected">The expected folder.</param>
+    [TestMethod]
+    [DataRow(@"C:\Games\StockExchangeGame.exe", @"C:\Games")]
+    [DataRow(@"C:\Games\StockExchangeGame (1).exe", @"C:\Games")]
+    [DataRow(@"C:\Program Files\dotnet\dotnet.exe", @"C:\Temp\Extracted")]
+    [DataRow(null, @"C:\Temp\Extracted")]
+    public void SaveDirectoryIsTheExecutableFolder(string processPath, string expected)
+    {
+        Assert.AreEqual(expected, DatabaseAdapter.GetSaveDirectory(processPath, @"C:\Temp\Extracted"));
+    }
+
+    /// <summary>Tests that a change updates the timestamp once instead of recursing into a stack overflow.</summary>
+    [TestMethod]
+    public void ModifiedAtDoesNotRecurse()
+    {
+        var timestamp = new DateTime(2020, 1, 1);
+        var merchant = new Merchant { ModifiedAt = timestamp };
+        Assert.AreEqual(timestamp, merchant.ModifiedAt);
+
+        var updates = 0;
+        merchant.PropertyChanged += (_, e) => updates += e.PropertyName == nameof(Merchant.ModifiedAt) ? 1 : 0;
+        merchant.Deleted = true;
+        Assert.AreEqual(1, updates);
+        Assert.IsGreaterThan(timestamp, merchant.ModifiedAt);
+    }
+
     /// <summary>Removes the database.</summary>
     [TestCleanup]
     public void Cleanup()
