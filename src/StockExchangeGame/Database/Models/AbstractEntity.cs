@@ -58,7 +58,13 @@ namespace StockExchangeGame.Database.Models
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             var handler = PropertyChanged;
-            this.ModifiedAt = DateTime.Now;
+
+            // The setter of ModifiedAt ends up here again, updating it then would recurse until the clock stands still.
+            if (propertyName != nameof(this.ModifiedAt))
+            {
+                this.ModifiedAt = DateTime.Now;
+            }
+
             handler?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
